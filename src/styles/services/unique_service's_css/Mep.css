@@ -1,0 +1,11 @@
+#background-img-ser::before{
+    content: "";
+    position: absolute;
+    top: 0px;
+    right: 0;
+    left: 0px;
+    bottom: 0;
+    z-index: -1;
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    opacity: .2;  
+}

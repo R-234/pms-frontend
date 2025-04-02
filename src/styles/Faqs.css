@@ -1,0 +1,39 @@
+.faq{
+    display: flex;
+    flex-direction: column;
+    font-size: 20px;
+}
+.faq .faq-box{
+    /* flex: 1; */
+    padding: 5px 15px;
+    width: 100%;
+}
+.faq .faq-box .faq-section{
+    background: #ebebeb;
+    padding: 10px 15px;
+}
+.faq .faq-toggle{
+    float: right;
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    width: 100px;
+    font-weight: 400;
+}
+.faq .faq-question{
+    padding: 13px 0;
+    /* border-bottom: 1px solid gainsboro; */
+}
+.faq .faq-answer{
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 10px;
+    transition:  0.5s ease;
+}
+.faq .faq-answer p{
+    margin: 0;
+}
+.btn{
+    color: black;
+}
+.faq .faq-item{}

@@ -1,0 +1,173 @@
+.animated-btn-meeting {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(50deg,#0246e4 ,#0246e4,#ff7c7c, #0246e4, #0246e4);
+    background-size: 200% 100%;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: file-transfer 2s linear infinite; 
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    margin: 0 10px;
+  }
+  
+  .animated-btn-meeting:hover {
+    transform: scale(1.1); /* Slightly enlarge button on hover */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  
+  .animated-btn-meeting:active {
+    transform: scale(1); /* Reset scale on click */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  @keyframes file-transfer {
+    0% {
+      background-position: 200% ;
+    }
+    100% {
+      background-position: 0%;
+    }
+  }
+  
+.heading-sr{
+    background: #990000;
+    color: white;
+    padding: 20px 10px;
+    position: sticky;
+    top: 83px;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.heading-sr P{
+    display: inline;
+    border: 1px solid #b6b6b6;
+    color: #b6b6b6;
+    padding: 2px 20px;
+    
+}
+
+
+.service-container{
+    position: relative;
+    padding: 50px 20px;
+    
+}
+
+
+
+.ser-flex{
+    display: flex
+}
+.offer-ser{
+    text-align: center;
+    background: #ddddff;
+    border-radius: 50px;
+    display: inline-block;
+    padding: 0 25px;
+}
+.offer-ser h4{
+    display: inline-block;
+    padding: 12px 0;
+}
+
+.service-container::before{
+    content: "";
+    position: absolute;
+    top: 0px;
+    right: 0;
+    left: 0px;
+    bottom: 0;
+    z-index: -1;
+    opacity: .2;
+}
+
+
+
+
+#background-flooring::before{
+    
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    opacity: .2;  
+}
+#background-drywall::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-concreate::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-demoli::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-elect::before{
+    background: url(https://th.bing.com/th/id/OIP.Jx5HzKLmRReWrwkJYcubFwHaDt?rs=1&pid=ImgDetMain);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-insulation::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-lumber::before{
+    background: url(https://realestimateservice.com/wp-content/uploads/2022/06/2-1-1280x720.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-masonry::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-mep::before{
+    background: url(https://th.bing.com/th/id/OIP.QpWtdyP8xrI43LIR1hSppAHaEY?rs=1&pid=ImgDetMain);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-opening::before{
+    background: url(https://png.pngtree.com/png-clipart/20211026/original/pngtree-floor-plan-png-image_3092443.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-painting::before{
+    background: url(https://th.bing.com/th/id/OIP.NbcqBtvWs_xMufkBxCMypQHaFq?pid=ImgDet&w=474&h=362&rs=1);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-roofing::before{
+    background: url(https://th.bing.com/th/id/OIP.zhAzfZ89DOz7c4VyYr2V7AHaE8?rs=1&pid=ImgDetMain);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#background-siding::before{
+    background: url(https://images.ctfassets.net/ml5xp0ucm4ah/67ibbYR3ym0spVFijXgMup/3faec5cd69dc68ac694d70c4b7d81561/siding_inspection.jpeg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}

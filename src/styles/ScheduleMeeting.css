@@ -1,0 +1,39 @@
+.meeting-page{
+    background-color: rgb(20, 15, 15);
+    display: flex;
+    height: 60vh;
+    position: relative;
+}
+
+.meeting-page::before{
+  content: "";
+  background-image: url(https://i.pinimg.com/originals/0c/91/b6/0c91b6a2f5b1277570285c55f4cff17a.png);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.4;
+
+
+}
+
+.meeting-page .book-meeting{
+  color: white;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+}
+.meet-input{
+
+  display: block;
+  width: 100%;
+  padding: 5px 5px;
+  border: none;
+  border-radius: 3px;
+}

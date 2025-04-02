@@ -1,0 +1,41 @@
+
+#about-back::before{
+    content: "";
+    background: url('https://image-editing-services.com/wp-content/uploads/2018/10/about-us-background.jpg');
+    width: 100%;
+    height: 100%;
+    right: 0;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: .4;
+    position: absolute;
+
+}
+
+.text-container{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+}
+.text-container h2{
+    position: relative;
+}
+.text-container h2::after{
+    content: "";
+    border-bottom: 5px solid rgb(71 79 228);
+    position: absolute;
+    width: 11%;
+    height: 100%;
+    left: 0;
+    bottom: -5px;
+}
+.menu-container{
+    padding: 20px 0px;
+}

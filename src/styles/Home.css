@@ -1,0 +1,222 @@
+
+
+/* m usko smj aaya hu 
+duniya smj aane k baad
+vo mera naam likhta h, ek naam mitane k baad 
+khusi is baat ki h 
+ki m uske liye sbse pehle hu
+dukh is baat h ki 
+kisi k jaane k baad */
+.meeting-btn{
+    border: 1px solid darkred;
+    text-decoration: none;
+    color: #780f0f;
+    background-color: rgb(206, 206, 206);
+    padding: 4px 20px;
+    position: absolute;
+    overflow: hidden;
+    box-shadow: 0px 0px 5px 1px black;
+    /* top: -3px; */
+    border-radius: 5px;
+    margin: le;
+    margin-left: 15px;
+    bottom: 5px;
+}
+.meeting-btn span:nth-child(1){
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, #ffffff00, #960000);
+    animation: animate1 2s linear infinite;
+}
+@keyframes animate1{
+    0%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(100%);
+    }
+}
+.meeting-btn span:nth-child(2){
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(to bottom, #ffffff00, #960000);
+    animation: animate2 2s linear infinite;
+    animation-delay: 1s;
+}
+@keyframes animate2{
+    0%{
+        transform: translateY(-100%);
+    }
+    100%{
+        transform: translateY(100%);
+    }
+}
+.meeting-btn span:nth-child(3){
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width:  100%;
+    height:  3px;
+    background: linear-gradient(to left, #ffffff00, #960000);
+    animation: animate3 2s linear infinite;
+}
+@keyframes animate3{
+    0%{
+        transform: translateX(100%);
+    }
+    100%{
+        transform: translateX(-100%);
+    }
+}
+.meeting-btn span:nth-child(4){
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(to top, #ffffff00, #960000);
+    animation: animate4 2s linear infinite;
+    animation-delay: 1s;
+}
+@keyframes animate4{
+    0%{
+        transform: translateY(100%);
+    }
+    100%{
+        transform: translateY(-100%);
+    }
+}
+
+.carousel-control-prev:hover{
+    background: linear-gradient(90deg, #16184e, #56111100);
+    transition: .2s ease;
+}
+.carousel-control-next:hover{
+    background: linear-gradient(-90deg, #16184e, #56111100);
+    transition: .2s ease;
+}
+
+.carousel-btn{
+    font-size: 25px;
+    background: rgb(110, 2, 2);
+    padding: 10px;
+    border-radius: 50px;
+}
+
+.service-item {
+    background-color: rgb(0, 0, 0);
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 10px;
+    border-radius: 10px;
+    color: white;
+    position: relative; /* Required for positioning the pseudo-element */
+    z-index: 1; /* Ensures content is above the pseudo-element */
+    overflow: hidden; /* Prevent overflow from the pseudo-element */
+}
+
+.service-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    opacity: 0.7; /* Keep the background image very faint initially */
+    transform: scale(1); /* Initial scale before hover */
+    transition: transform 0.4s ease, opacity 0.4s ease; /* Smooth transition */
+    z-index: -1;
+    border-radius: 10px; /* Match parent's border-radius */
+}
+#Lumber-est::before{
+    background: url(https://realestimateservice.com/wp-content/uploads/2022/06/2-1-1280x720.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+#flooring-est::before{
+    background: url("https://www.rocktherm.com/wp-content/uploads/how-to-estimate-hardwood-floor-installation-of-this-is-how-much-hardwood-flooring-to-order-within-170040982-56a49f213df78cf772834e21.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#Painting-est::before{
+    background: url(https://th.bing.com/th/id/OIP.NbcqBtvWs_xMufkBxCMypQHaFq?pid=ImgDet&w=474&h=362&rs=1);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#Siding-est::before{
+    background: url(https://images.ctfassets.net/ml5xp0ucm4ah/67ibbYR3ym0spVFijXgMup/3faec5cd69dc68ac694d70c4b7d81561/siding_inspection.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#Roofing-est::before{
+    background: url(https://th.bing.com/th/id/OIP.zhAzfZ89DOz7c4VyYr2V7AHaE8?rs=1&pid=ImgDetMain);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#MEP-est::before{
+    background: url(https://th.bing.com/th/id/OIP.QpWtdyP8xrI43LIR1hSppAHaEY?rs=1&pid=ImgDetMain);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#Electrical-est::before{
+    background: url(https://th.bing.com/th/id/OIP.Jx5HzKLmRReWrwkJYcubFwHaDt?rs=1&pid=ImgDetMain);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#Hardware-est::before{
+    background: url("https://th.bing.com/th/id/OIP.R3eeZSMRT6gMIkr8X2MLCwHaEF?rs=1&pid=ImgDetMain");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+
+.service-item:hover {
+    background-color: black;
+    color: white;
+}
+
+.service-item:hover::before {
+    opacity: 0.5; /* Increase opacity on hover to make the background image more visible */
+    transform: scale(1.2); /* Zoom in effect on hover */
+    z-index: -1; /* Keep it behind the content */
+    transition: transform 0.4s ease, opacity 0.4s ease; /* Smooth transition for opacity and scale */
+    border-radius: 10px; /* Match parent's border-radius */
+}
+
+
+#service{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.section1 h2{
+    text-align: center;
+    margin-top: 15px;
+}
+.carousel-height{
+    height: 700px;
+}
+
+.carousel-inner img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

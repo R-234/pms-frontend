@@ -1,0 +1,369 @@
+
+
+
+
+
+
+
+
+@media (min-width: 1236px) {
+
+  .left-nav-heading {
+    display: none;
+  }
+  /* Styles for screen widths of 799px and above */
+}
+
+
+@media screen and (min-width: 769px) and (max-width: 1235px) {
+  #drop-access{
+    display: none;
+  }
+  .left-nav-heading {
+    display: none;
+  }
+  
+}
+
+
+
+@media only screen and (min-width: 768px) and (max-width: 1100px) {
+  header .nav-ele {
+    font-size: 11px;
+  }
+  section .login-menu .login-content:nth-child(2) {    
+    display: none;
+  }
+}
+
+
+
+
+
+
+/* phone media query */
+@media only screen and (max-width: 768px) {
+  #login-popup-right{
+    margin: auto 5px;
+}
+  .login-vactorimg{
+    display: none;
+  }
+
+  .carousel_element {
+    left: 0;
+    transform: initial;
+}
+  .carousel-inner {
+    height: 100%;
+}
+  .carousel-height {
+    height: 100%;
+}
+  .nav-icon-phone{
+    color: #f15e5eba;
+    padding: 0 10px;
+  }
+
+  section .login-menu::before {
+    background-attachment: fixed;
+}
+  .center-button-ctr{
+    display: flex;
+    justify-content: center;
+  }
+  .estimation-part{
+    width: 80%;
+    margin: 20px auto;
+  }
+  .heading-sr {
+    background: #990000;
+    color: white;
+    padding: 20px 0px;
+    position: sticky;
+    top: -45px;
+    left: 0;
+    display: block;
+}
+
+  .cmn-btn {
+    width: 60%;
+    /* margin: auto; */
+}
+  .hide-in-phone{
+    display: none;
+  }
+  .link-btn {
+    color: #e3e3ff;
+}
+
+  header .dropdown-inner h6 {
+    font-size: initial;
+    color: #9090c6;
+    border: initial;
+    margin: 20px auto;
+}
+  header .dropdown-inner .link-btn {
+    margin: 20px auto;
+    margin-right: 10px;
+}
+  header .dropdown-btn .right-drop {
+    padding: initial;
+  }
+  header .dropdown-btn .left-drop {
+    padding: initial;
+  }
+  #dropdown-inner-item {
+    visibility: visible;
+    opacity: 1;
+    margin-left: 10px;
+    display: none;
+}
+  header .dropdown-btn .middle-drop {
+    border: initial;
+    padding: initial;
+}
+  header .dropdown-btn .right-drop {
+    position: static;
+  }
+  header .dropdown-btn .left-drop {
+    width: 100%;
+    position: static;
+  }
+  header .nav-ele .dropdown-bar .dropdown-inner {
+    position: static;
+  }
+ 
+  .nav-subheading{
+    display: flex
+    
+  }
+  
+  .dropdown-btn {
+    position: static;
+    padding: initial;
+    border-bottom: initial;
+    margin: 20px auto;
+}
+  .link-btn:hover{
+    color: #9090c6;
+}
+
+  .link-btn.active {
+    color: rgb(255 255 255);
+    border-bottom: 0px ;
+    background: #6d6d9a;
+    padding: 5px 5px;
+    border-radius: 5px;
+    display: flex;
+}
+  .left-nav-heading {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+  .form-sub-ele input{
+    width: 100%;
+    padding: 10px 5px;
+  }
+  .green-line {
+    font-weight: 700;
+    font-size: 30px;
+}
+  .reg-sub {
+    width: auto;
+}
+  .reg-input {
+    width: 100%;
+    padding: 10px;
+}
+  .reg-box {
+    flex-direction: column;
+}
+  .category-image {
+    object-fit: cover;
+}
+  .categories {
+    flex-wrap: wrap;
+}
+  .category-selection-container {
+    margin: auto;
+}
+  .reg-form {
+    width: 100%;
+}
+  .register-main {
+    flex-flow: column-reverse;
+}
+  .login-popup {
+    padding: 15px 15px;
+    width: 85%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+  #login-list div{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+  #login-list {
+    margin: 0px 13px;
+}
+  #login-list h1{
+    font-weight: 800;
+    font-size: 40px;
+}
+  section .login-menu {
+    height: 100vh;
+}
+  section .login-menu .login-content:nth-child(2) {    
+    display: none;
+}
+  #visiblity {
+    visibility: visible;
+    opacity: 1;
+  }
+  .dropdown-bar {
+    position: static;
+    width: 100%;
+    box-shadow: initial;
+}
+  .contact-left {
+    padding: 0 5px;
+}
+  .contact-right {
+    padding: 30px 0;
+}
+  .contact-right h2{
+    font-weight: 800;
+}
+  .contact-form {
+    width: 100%;
+}
+  footer .footer-item {
+    margin: 10px 10px;
+    padding: 0px 0px;
+}
+  footer .footer-item h3{
+    font-weight: 700;
+}
+  .contact-inner {
+    padding: 61px;
+}
+  .contact-menu {
+    margin-top: 60px;
+    flex-direction: column;
+    gap: 20px;
+}
+  .contact-box {
+    flex-direction: column;
+}
+  .text-container {
+    padding: initial;
+}
+  .main-width {
+    padding: 0 10px;
+  }
+  .text-container {
+    width: auto;
+  }
+  .image-container img{
+    width: 100%;
+    max-width: 400px;
+  }
+  .cmn-container {
+    flex-direction: column;
+    align-items: center;
+}
+  #navbar-top{
+    display: block;
+    background: #862b2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#top-bar {
+  display: none;
+}
+  .left-nav-heading{
+    padding: 5px;
+    border-radius: 3px;
+    position: sticky;
+    top: 0;
+    background: #212b51;
+  }
+  .left-nav-heading h2{
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .close-nav-btn {
+    font-size: xx-large;
+    padding: 0 13px;
+    color: white;
+    background: #853737;
+    border: none;
+    position: sticky;
+    top: 0;
+    right: 0;
+    border-radius: 4px;
+}
+
+  #left-navbar {
+    visibility: visible;
+    font-size: 32px;
+    padding: 0 20px;
+}
+
+  .animated-button:after {
+    content: none;
+}
+
+  
+.animated-button:hover {
+  scale:initial
+}
+
+
+  header ul li {
+  margin: 20px auto;
+  margin-right: 10px;
+}
+  .service-menu{
+    line-height: normal;
+    color: #9090c6
+}
+
+  #logo{
+    display: none;
+  }
+  header .nav-ele {
+    padding-bottom: 30px;
+    overflow: scroll;
+    display: block;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    width: 0%;
+    transition: .2s ease;
+    visibility: hidden;
+    z-index: 999;
+}
+  .portal {
+    position:static;
+    display:block;
+}
+#linkedn-hidden{
+  display: none;
+}
+  
+  .carousel {
+    height: 100vh;
+}
+footer .footer-box {
+  flex-flow: column-reverse;
+}
+}

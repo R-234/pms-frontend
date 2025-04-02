@@ -1,0 +1,30 @@
+.blog-btn{
+    background: #9c1111;
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+.blog-btn:hover{
+    background: #ab3434;
+}
+.items-center{
+    display: flex;
+    align-items: center;
+}
+.blog-item{
+    background: #ededed;
+    padding: 30px 15px;
+    border-radius: 8px;
+    box-shadow: -14px 14px 15px -17px black;
+    margin: 34px 30px;
+}
+.items-center img{
+    width: 50px;
+    border-radius: 50%;
+}
+.items-center a{
+    padding: 0 5px;
+    text-decoration: none;
+    color: #000000;
+}
