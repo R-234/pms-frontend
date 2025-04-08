@@ -54,6 +54,7 @@
     display: flex;
     gap: 30px;
     position: relative;
+    z-index: 400;
 }
 #top-bar .nav-icon{
     font-size: 30px;
@@ -77,7 +78,7 @@ header .nav-ele{
     background: #212b51;
     justify-content: center;
     align-items: center;
-    height: 95px;
+    height: 70px;
     list-style: none;
     gap: 20px;
     color: white;

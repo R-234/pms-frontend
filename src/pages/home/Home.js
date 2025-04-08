@@ -9,8 +9,7 @@ import carousel3 from '../../assets/images/carousel3.jpg'
 import carousel4 from '../../assets/images/carousel4.jpg'
 import carousel5 from '../../assets/images/carousel5.jpg'
 
-// import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-// import {faAnglesRight, faAnglesLeft} from '@fortawesome/free-solid-svg-icons';
+
 
 export default function Home() {
   useEffect(() => {
@@ -80,7 +79,12 @@ export default function Home() {
                         <div className="des">At Surya Group, we provide clear and accurate construction estimates with a personal touch. Using the latest tools and technology, we make your project planning and budgeting easy and precise. Let us help you bring your vision to life with reliable and innovative solutions.</div>
                         <div className="buttons">
                             <button>ABOUT US</button>
-                            <button>SCHEDUELE A MEETING</button>
+                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDUELE A MEETING
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -95,7 +99,12 @@ export default function Home() {
 
                         <div className="buttons">
                             <button>SEE PORTFOLIO</button>
-                            <button>SCHEDUELE A MEETING</button>
+                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDUELE A MEETING
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -110,7 +119,12 @@ export default function Home() {
                         </div>
                         <div className="buttons">
                             <button>SEE MORE</button>
-                            <button>SCHEDUELE A MEETING</button>
+                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDUELE A MEETING
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -125,7 +139,12 @@ export default function Home() {
 
                         <div className="buttons">
                             <button>SEND BLUEPRINTS</button>
-                            <button>SCHEDUELE A MEETING</button>
+                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDUELE A MEETING
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -140,7 +159,12 @@ export default function Home() {
 
                         <div className="buttons">
                             <button>FAQ's</button>
-                            <button>SCHEDUELE A MEETING</button>
+                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDUELE A MEETING
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -185,7 +209,8 @@ export default function Home() {
             </div>
             
             <div className="arrows">
-                <button id="prev">Prev</button><button id="next">Next</button>
+              <button id="prev">&lt;</button>
+              <button id="next">&gt;</button>
             </div>
             
             <div className="time"></div>

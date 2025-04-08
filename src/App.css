@@ -43,6 +43,17 @@
 
 /* phone media query */
 @media only screen and (max-width: 768px) {
+
+  .carousel .list .item .content .title, .carousel .list .item .content .topic {
+    font-weight: bold;
+    font-size: 4em;
+}
+.carousel .list .item .content{
+    padding-right: 0;
+}
+.carousel .list .item .content .titile{
+    font-size: 30px;
+}
   #login-popup-right{
     margin: auto 5px;
 }
@@ -280,7 +291,7 @@
 }
   #navbar-top{
     display: block;
-    background: #862b2b;
+    /* background: #862b2b; */
     display: flex;
     justify-content: space-between;
     align-items: center;
