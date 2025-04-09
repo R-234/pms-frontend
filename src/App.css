@@ -28,7 +28,8 @@
 
 
 @media only screen and (min-width: 768px) and (max-width: 1100px) {
-  header .nav-ele {
+
+  .header-box .nav-ele {
     font-size: 11px;
   }
   section .login-menu .login-content:nth-child(2) {    
@@ -43,6 +44,8 @@
 
 /* phone media query */
 @media only screen and (max-width: 768px) {
+
+  
 
   .carousel .list .item .content .title, .carousel .list .item .content .topic {
     font-weight: bold;
@@ -61,10 +64,10 @@
     display: none;
   }
 
-  .carousel_element {
+  /* .carousel_element {
     left: 0;
     transform: initial;
-}
+} */
   .carousel-inner {
     height: 100%;
 }
@@ -108,20 +111,58 @@
     color: #e3e3ff;
 }
 
-  header .dropdown-inner h6 {
+.header-box ul li {
+  margin: 20px auto;
+  margin-right: 10px;
+}
+  .service-menu{
+    line-height: normal;
+    color: #9090c6
+}
+
+  #logo{
+    display: none;
+  }
+  .header-box .nav-ele {
+    padding-bottom: 30px;
+    overflow: scroll;
+    display: block;
+    height: 100vh;
+    position: fixed;
+    top: 56px;
+    box-shadow: unset;
+    transition: .3s ease;
+    scrollbar-width: none;
+  }
+  .header-box {
+    transition: .3s;
+    position: absolute;
+  }
+.openHeader{
+  z-index: 999;
+  opacity: 1;
+  left: 0;
+}
+.closeHeader{
+  opacity: 0;
+  z-index: 0;
+  left: -20px;
+}
+
+  .header-box .dropdown-inner h6 {
     font-size: initial;
     color: #9090c6;
     border: initial;
     margin: 20px auto;
 }
-  header .dropdown-inner .link-btn {
+  .header-box .dropdown-inner .link-btn {
     margin: 20px auto;
     margin-right: 10px;
 }
-  header .dropdown-btn .right-drop {
+  .header-box .dropdown-btn .right-drop {
     padding: initial;
   }
-  header .dropdown-btn .left-drop {
+  .header-box .dropdown-btn .left-drop {
     padding: initial;
   }
   #dropdown-inner-item {
@@ -130,18 +171,18 @@
     margin-left: 10px;
     display: none;
 }
-  header .dropdown-btn .middle-drop {
+  .header-box .dropdown-btn .middle-drop {
     border: initial;
     padding: initial;
 }
-  header .dropdown-btn .right-drop {
+  .header-box .dropdown-btn .right-drop {
     position: static;
   }
-  header .dropdown-btn .left-drop {
+  .header-box .dropdown-btn .left-drop {
     width: 100%;
     position: static;
   }
-  header .nav-ele .dropdown-bar .dropdown-inner {
+  .header-box .nav-ele .dropdown-bar .dropdown-inner {
     position: static;
   }
  
@@ -291,7 +332,7 @@
 }
   #navbar-top{
     display: block;
-    /* background: #862b2b; */
+    background: #1c2b5ed4;;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -322,11 +363,69 @@
     right: 0;
     border-radius: 4px;
 }
+.menu-icon {
+  font-size: 24px;
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  padding: 5px;
+  color: white;
+  border-radius: 4px;
+  position: relative;
+}
+.hamburger-bar {
+  width: 25px;
+  height: 2px;
+  background-color: rgb(255, 255, 255);
+  margin: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+.close .hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
 
-  #left-navbar {
-    visibility: visible;
-    font-size: 32px;
-    padding: 0 20px;
+.close .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.close .hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Bubble effect */
+.menu-icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 75px;
+  height: 72px;
+  background-color: rgb(255 255 255 / 21%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+
+.menu-icon.close::before {
+  animation: bubblePop 0.4s ease-out forwards;
+}
+
+/* Bubble animation keyframes */
+@keyframes bubblePop {
+  0% {
+
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(.8);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
 }
 
   .animated-button:after {
@@ -339,30 +438,6 @@
 }
 
 
-  header ul li {
-  margin: 20px auto;
-  margin-right: 10px;
-}
-  .service-menu{
-    line-height: normal;
-    color: #9090c6
-}
-
-  #logo{
-    display: none;
-  }
-  header .nav-ele {
-    padding-bottom: 30px;
-    overflow: scroll;
-    display: block;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    width: 0%;
-    transition: .2s ease;
-    visibility: hidden;
-    z-index: 999;
-}
   .portal {
     position:static;
     display:block;

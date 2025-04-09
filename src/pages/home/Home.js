@@ -62,29 +62,45 @@ export default function Home() {
   }, []);
  
   return (
-  <>
-   
-      
-
-
-
-          <div className="carousel ">
+        <>
+          <div className="carousel">
             <div className="list">
                 <div className="item">
-                    <img src={carousel5} alt=""/>
+                <img className='zoom-out' src={carousel4} alt=""/>
                     <div className="content">
-                        <div className="author">ESTIMATE?</div>
+                        <div className="author">SWIFTBOARD</div>
                         <div className="title">WELCOME TO</div>
                         <div className="topic">SURYA GROUP</div>
                         <div className="des">At Surya Group, we provide clear and accurate construction estimates with a personal touch. Using the latest tools and technology, we make your project planning and budgeting easy and precise. Let us help you bring your vision to life with reliable and innovative solutions.</div>
                         <div className="buttons">
-                            <button>ABOUT US</button>
-                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                            {/* <button>ABOUT US</button> */}
+                            <a href="/about">ABOUT US</a>
+                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
                               <span></span>
                               <span></span>
                               <span></span>
-                              <span></span>SCHEDUELE A MEETING
-                            </button>
+                              <span></span>SCHEDULE A MEETING
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="item">
+                    <img src={carousel2} alt=""/>
+                    <div className="content">
+                        <div style={{letterSpacing: '4px'}} className="author">Your project, our promise.</div>
+                        <div className="title">BRIGING PRECISION TO YOUR</div>
+                        <div className="topic">PROJECTS</div>
+                        <div className="des">Accurate Construction Estimates | On-Time Budgeting Solutions.</div>
+
+                        <div className="buttons">
+                            <button>SEE PORTFOLIO</button>
+                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                              <span></span>SCHEDULE A MEETING
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -93,38 +109,18 @@ export default function Home() {
                     <img src={carousel1} alt=""/>
                     <div className="content">
                         <div className="author">ACCURACY</div>
-                        <div className="title">BRIGING PRECISION TO YOUR</div>
-                        <div className="topic">PROJECTS</div>
-                        <div className="des">Accurate Construction Estimates | On-Time Budgeting Solutions.</div>
-
-                        <div className="buttons">
-                            <button>SEE PORTFOLIO</button>
-                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
-                              <span></span>
-                              <span></span>
-                              <span></span>
-                              <span></span>SCHEDUELE A MEETING
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="item">
-                    <img src={carousel2} alt=""/>
-                    <div className="content">
-                        <div className="author">PAINTING</div>
                         <div className="title">FROM CONCEPT TO</div>
                         <div className="topic">COMPLETION</div>
                         <div className="des">Expert Estimating Services Tailored for Contractors
                         </div>
                         <div className="buttons">
                             <button>SEE MORE</button>
-                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
                               <span></span>
                               <span></span>
                               <span></span>
-                              <span></span>SCHEDUELE A MEETING
-                            </button>
+                              <span></span>SCHEDULE A MEETING
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -139,18 +135,18 @@ export default function Home() {
 
                         <div className="buttons">
                             <button>SEND BLUEPRINTS</button>
-                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
                               <span></span>
                               <span></span>
                               <span></span>
-                              <span></span>SCHEDUELE A MEETING
-                            </button>
+                              <span></span>SCHEDULE A MEETING
+                            </a>
                         </div>
                     </div>
                 </div>
 
                 <div className="item">
-                    <img src={carousel4} alt=""/>
+                    <img src={carousel5} alt=""/>
                     <div className="content">
                         <div className="author">FAQ'S?</div>
                         <div className="title">TAILORED SOLUTIONS FOR EVERY</div>
@@ -159,12 +155,12 @@ export default function Home() {
 
                         <div className="buttons">
                             <button>FAQ's</button>
-                            <button class="meeting-btn"  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
+                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
                               <span></span>
                               <span></span>
                               <span></span>
-                              <span></span>SCHEDUELE A MEETING
-                            </button>
+                              <span></span>SCHEDULE A MEETING
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -172,14 +168,14 @@ export default function Home() {
 
             <div className="thumbnail">
                 <div className="item">
-                    <img src={carousel1} alt=""/>
+                    <img src={carousel2} alt=""/>
                     <div className="content">
                         <div className="title">ACCURACY</div>
                         <div className="des">Accurate work. On time. Every time.</div>
                     </div>
                 </div>
                 <div className="item">
-                    <img src={carousel2} alt=""/>
+                    <img src={carousel1} alt=""/>
                     <div className="content">
                         <div className="title">TRUST</div>
                         <div className="des">Your project, our promise.</div>
@@ -193,14 +189,14 @@ export default function Home() {
                     </div>
                 </div>
                 <div className="item">
-                    <img src={carousel4} alt=""/>
+                    <img src={carousel5} alt=""/>
                     <div className="content">
                         <div className="title">CLARITY</div>
                         <div className="des">Transparent estimates, no hidden surprises.</div>
                     </div>
                 </div>
                 <div className="item">
-                    <img src={carousel5} alt=""/>
+                    <img src={carousel4} alt=""/>
                     <div className="content">
                         <div className="title">Quality</div>
                         <div className="des">Not just what we do — it's who we are.</div>

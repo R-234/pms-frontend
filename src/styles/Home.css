@@ -2,28 +2,6 @@
 
 
 
-a{
-    text-decoration: none;
-    color: white;
-
-}
-
-/* header{
-    width: 1140px;
-    max-width: 80%;
-    margin: auto;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 100;
-}
-
-header a {
-    margin-right: 40px;
-} */
-
-
 
 
 .carousel{
@@ -32,7 +10,7 @@ header a {
     color: white;
     margin: 0;
     font-size: 12px;
-    width: 100vw;
+    /* width: 100vw; */
     height: 100vh;
     overflow: hidden;
     margin-top: -96px;
@@ -84,19 +62,36 @@ header a {
     gap: 5px;
     margin-top: 20px;
 }
-.carousel .list .item .content button{
+ .carousel .list .item .content a{
+    text-decoration: none;
     border: none;
+    color: rgb(28, 28, 28);
+    align-items: center;
     background-color: #eee;
     font-family: poppins;
     letter-spacing: 2px;
-    font-weight: 500;
+    text-shadow: initial;
+    text-align: center;
+    padding: 2px;
 }
+.zoom-out {
+    animation: zoomOut 8s ease-out 1 forwards;
+  }
+  
+  @keyframes zoomOut {
+    0% {
+      transform: scale(1.2); /* Start slightly zoomed in */
+    }
+    100% {
+      transform: scale(1);   /* Slowly zoom out */
+    }
+  }
 
-.carousel .list .item .content button:nth-child(2){
+/* .carousel .list .item .content a:nth-child(2){ */
     /* background-color: transparent;
     color: white; */
-    border: 1px solid #cd0000;
-}
+    /* border: 1px solid #ffffff; */
+/* } */
 
 
 /* thumbnail */
@@ -418,12 +413,7 @@ kisi k jaane k baad */
     transition: .2s ease;
 }
 
-.carousel-btn{
-    font-size: 25px;
-    background: rgb(110, 2, 2);
-    padding: 10px;
-    border-radius: 50px;
-}
+
 
 .service-item {
     background-color: rgb(0, 0, 0);

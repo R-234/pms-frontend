@@ -9,7 +9,7 @@ import logo from "../assets/images/logo.png"
 import { Link , useLocation} from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faAngleDown, faBars, faXmark, faHouse, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown,  faXmark, faHouse, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
 
 
 
@@ -19,6 +19,7 @@ const Navbar = () => {
     const getActiveClass = (path) => (location.pathname === path ? 'active' : '');
         // State to control the visibility of the 'Go to Swiftboard' button
     const [showGoToSwiftboard, setShowGoToSwiftboard] = useState(false);
+    const [isShowNavbar, setIsShowNavbar] = useState(false)
 
    
 
@@ -34,51 +35,49 @@ const Navbar = () => {
         }
         } catch (error) {
         console.error("Error fetching user:", error);
-        setShowGoToSwiftboard(false); // Hide the anchor on error
-        // // Optionally, redirect to login or show an error message
-        // window.location.href = "https://www.suryagroup.us/login";
+        setShowGoToSwiftboard(false); 
         }
     };
     
-    const openLeftNavbar = () => {
-        const navBar = document.querySelector('.nav-ele');
-        if (navBar){
-            navBar.style.width = '80%';
-            // navBar.style.display = 'block';
-            navBar.style.visibility  =  'initial'
-        }
-    }
-    const closeLeftNavbar = () => {
-        const navBar = document.querySelector('.nav-ele');
-        if (navBar){
-            navBar.style.width = '0%';
-            // navBar.style.display = 'none';
-            navBar.style.visibility  =  'hidden'
-        }
-    }
 
     const show_hide_navbar = () => {
         const navBar = document.querySelector('#dropdown-inner-item')
         navBar.style.display = 'block'
     }
 
+
+
     useEffect(() => {
         // Call the authenticate function when the component mounts
         authenticate();
     }, []);
 
+    const toggleNavbar = () => {
+        setIsShowNavbar(!isShowNavbar);
+      };
+
   return (
-            <>
-            <navbar>
+        <header className='mainHeader'>
+            <nav role="navigation"  aria-label="Main Navigation" >
+
                 <div id='navbar-top'>
                     <a href='/'><img src={logo} alt="Surya Group" /></a>
-                    <button onClick={openLeftNavbar} id='left-navbar'><FontAwesomeIcon  icon={faBars} /></button>
+                    {/* <button onClick={openLeftNavbar} id='left-navbar'><FontAwesomeIcon  icon={faBars} /></button> */}
+
+                   
+
+                    <div role="button" aria-label="Toggle navigation menu" className={`menu-icon ${isShowNavbar? 'close' : 'open'}`} onClick={toggleNavbar}>
+                        <div className="hamburger-bar"></div>
+                        <div className="hamburger-bar"></div>
+                        <div className="hamburger-bar"></div>
+                    </div>
+                   
                 </div>
                 <div id='top-bar'>
                     <div> <a className='link-btn' href='mailto:email@example.com'>Info@suryagroup.us</a></div>
                     <div><a  className='link-btn' href='https://wa.me/9634377090'>+91 9634377090</a></div>
                     <div className='nav-icon'>
-                        <a href="https://www.linkedin.com/company/suryagroupestimation"><FontAwesomeIcon id='linkedn-hidden' icon={faLinkedin} beatFade size='1x'/>
+                        <a href="https://www.linkedin.com/company/suryagroupestimation" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon id='linkedn-hidden' icon={faLinkedin} beatFade size='1x'/>
                         
                         </a>
                     </div>
@@ -86,12 +85,12 @@ const Navbar = () => {
                 </div>
                 
 
-                <header>
+                <div className={`header-box ${isShowNavbar? 'openHeader': 'closeHeader'}`}>
                     
-                    <ul className='nav-ele'>
-                    <div className='left-nav-heading'>
+                    <ul className={`nav-ele `}>
+                    {/* <div className='left-nav-heading'>
                         <button onClick={closeLeftNavbar} className='close-nav-btn'><FontAwesomeIcon icon={faXmark} /></button> 
-                    </div>
+                    </div> */}
                         <li><Link className={`nav-link link-btn ${getActiveClass('/')}`} to="/"><FontAwesomeIcon className='nav-icon-phone' title='Home page of surya group ' icon={faHouse} />Home </Link></li>
                         <li><Link className={`nav-link link-btn ${getActiveClass('/about')}`} to="/about"> <FontAwesomeIcon className='nav-icon-phone' icon={faUserGroup}  />About</Link></li>
                         <li  id='drop-access'><div className='link-btn service-menu' >Services <FontAwesomeIcon icon={faAngleDown} /> </div>
@@ -141,7 +140,7 @@ const Navbar = () => {
                                 </li>
                                 </ul></div>
                         </li>
-                        <div id='logo'><a href="/" ><img src={logo}  alt='suryagroup.us'/></a></div>
+                        <div id='logo'><a href="/" ><img src={logo}  alt="Surya Group Logo"/></a></div>
                         <li><Link className={`nav-link link-btn ${getActiveClass('/blog')}`} to="/blog"> <FontAwesomeIcon className='nav-icon-phone' icon={faBlog} />Blog</Link></li>
                         <li><Link className={`nav-link link-btn ${getActiveClass('/faq')}`} to="/faq">FAQs</Link></li>                
                         <li><Link className={`nav-link link-btn ${getActiveClass('/contact-us')}`} to="/contact-us"><FontAwesomeIcon className='nav-icon-phone' icon={faEnvelope} />Contact Us</Link></li>
@@ -151,20 +150,12 @@ const Navbar = () => {
                             <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard</a></li>
                         ):(
                             <li className='animated-button'><a className="nav-link link-btn" href="/login">Login Portal</a></li>
-                        )}
-                        
-                       
+                        )}      
+                    </ul>                     
+                </div>
 
-                    </ul>
-
-                       
-
-
-                    
-                    
-                </header>
-            </navbar>
-        </>
+            </nav>
+        </header>
     )
 }
 
