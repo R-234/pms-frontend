@@ -45,6 +45,7 @@
 /* phone media query */
 @media only screen and (max-width: 768px) {
 
+
   
 
   .carousel .list .item .content .title, .carousel .list .item .content .topic {
@@ -330,12 +331,17 @@
     flex-direction: column;
     align-items: center;
 }
+
+.mainHeader {
+  top: 0;
+}
   #navbar-top{
     display: block;
     background: #1c2b5ed4;;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 7px 10px
 }
 #top-bar {
   display: none;

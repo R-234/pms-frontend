@@ -28,10 +28,10 @@
 }
 #navbar-top{
     display: none;
-    padding: 7px 10px;
+    /* padding: 7px 10px;
     position: sticky;
     top: 0;
-    z-index: 999;
+    z-index: 999; */
 }
 #navbar-top img{
     width: 45px;

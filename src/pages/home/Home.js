@@ -74,8 +74,8 @@ export default function Home() {
                         <div className="des">At Surya Group, we provide clear and accurate construction estimates with a personal touch. Using the latest tools and technology, we make your project planning and budgeting easy and precise. Let us help you bring your vision to life with reliable and innovative solutions.</div>
                         <div className="buttons">
                             {/* <button>ABOUT US</button> */}
-                            <a href="/about">ABOUT US</a>
-                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                            <Link  to="/about">ABOUT US</Link>
+                            <a className = "meeting-btn" href = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" target='__blank'>
                               <span></span>
                               <span></span>
                               <span></span>
@@ -94,8 +94,8 @@ export default function Home() {
                         <div className="des">Accurate Construction Estimates | On-Time Budgeting Solutions.</div>
 
                         <div className="buttons">
-                            <button>SEE PORTFOLIO</button>
-                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                            <Link  to="#!">SEE PORTFOLIO</Link>
+                            <a className = "meeting-btn" href = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
                               <span></span>
                               <span></span>
                               <span></span>
@@ -114,8 +114,8 @@ export default function Home() {
                         <div className="des">Expert Estimating Services Tailored for Contractors
                         </div>
                         <div className="buttons">
-                            <button>SEE MORE</button>
-                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                            <Link  to="/about">SEE MORE</Link>
+                            <a className = "meeting-btn" href = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
                               <span></span>
                               <span></span>
                               <span></span>
@@ -134,8 +134,8 @@ export default function Home() {
                         <div className="des">Efficient, Reliable Estimates to Keep Your Projects on Track.</div>
 
                         <div className="buttons">
-                            <button>SEND BLUEPRINTS</button>
-                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                            <Link  to="/login">SEND BLUEPRINTS</Link>
+                            <a className = "meeting-btn" href = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
                               <span></span>
                               <span></span>
                               <span></span>
@@ -154,8 +154,8 @@ export default function Home() {
                         <div className="des">Customized Construction Estimations for Residential, Commercial, and Infrastructure Projects.</div>
 
                         <div className="buttons">
-                            <button>FAQ's</button>
-                            <a className = "meeting-btn" href = "window.location.href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true'" >
+                            <Link  to="/faq">FAQ's</Link>
+                            <a className = "meeting-btn" href = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
                               <span></span>
                               <span></span>
                               <span></span>
