@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://www.suryagroup.us/sitemap.xml
