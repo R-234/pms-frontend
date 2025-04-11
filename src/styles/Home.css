@@ -85,7 +85,6 @@
     background: #ffffffad;
     font-weight: 600;
     font-family: 'Poppins';
-    font-size: 9px;
 }
 .zoom-out {
     animation: zoomOut 8s ease-out 1 forwards;
@@ -180,6 +179,9 @@
 
  .carousel .list .item:nth-child(1){
     z-index: 1;
+ }
+ .carousel .list .item .des{
+    font-size: 14px;
  }
 
  .carousel .list .item:nth-child(1) .author,
