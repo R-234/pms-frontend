@@ -9,7 +9,7 @@ import logo from "../assets/images/logo.png"
 import { Link , useLocation} from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faAngleDown,  faXmark, faHouse, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown, faHouse, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
 
 
 
