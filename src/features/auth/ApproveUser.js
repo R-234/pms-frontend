@@ -71,8 +71,12 @@ const ApproveUser = () => {
             return;
         }
 
+        // if (userRole === "client" && action === "declined") {
+        //     setStatus("Client already declined.");
+        //     return;
+        // }
         if (userRole === "client" && !selectedAdmin) {
-            setStatus("Please assign an admin before approving.");
+            setStatus("Client already declined..");
             return;
         }
 
@@ -147,7 +151,7 @@ const ApproveUser = () => {
                         
                             {!status && !isLoading && (
                                 <>
-                                    {userRole === "client" && admins.length > 0 ? (
+                                    {userRole === "client" && admins.length > 0 && action === 'approve' ? (
                                         <>
                                             <label>Select Admin for Client:</label>
                                             <select onChange={(e) => setSelectedAdmin(e.target.value)} value={selectedAdmin}>
