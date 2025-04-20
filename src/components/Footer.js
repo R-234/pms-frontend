@@ -60,7 +60,7 @@ export default function Footer() {
             <h3>Contact Us</h3>
             <div className='footer-inner-item'>
               <a className='link-btn' href='mailto:email@example.com'>Info@suryagroup.us</a>
-              <a className='link-btn' href='https://wa.me/+1 8163369313'>+1 816-336-9313</a>
+              <a className='link-btn' href="tel:+18163369313">+1 816-336-9313</a>
             </div>
           </div>
         </div>
