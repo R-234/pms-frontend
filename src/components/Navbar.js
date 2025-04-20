@@ -75,7 +75,8 @@ const Navbar = () => {
                 </div>
                 <div id='top-bar'>
                     <div> <a className='link-btn' href='mailto:email@example.com'>Info@suryagroup.us</a></div>
-                    <div><a  className='link-btn' href='https://wa.me/9634377090'>+91 9634377090</a></div>
+                    <div><a className='link-btn' href="tel:+18163369313">+18163369313</a>
+</div>
                     <div className='nav-icon'>
                         <a href="https://www.linkedin.com/company/suryagroupestimation" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon id='linkedn-hidden' icon={faLinkedin} beatFade size='1x'/>
                         
