@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 
 import '../../styles/contact.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,7 +13,6 @@ export default function Contact() {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        phone: '',
         message: '',
     });
 
@@ -24,18 +24,35 @@ export default function Contact() {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {        
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you ' + formData['name'] + '! Form submitted and we will contact you next 24 hours.');
 
-        // Reset form data to clear the inputs
-        setFormData({
-            name: '',
-            email: '',
-            phone: '',
-            message: '',
-        });
+        try{
+            const response =  await axios.post( 'https://api.suryagroup.us/contactUsForm' , formData )
+            if (response.data.success){
+                alert('Thank you ' + formData['name'] + '! Form submitted and we will contact you next 24 hours. please active on your mail.');
+                // Reset form data to clear the inputs
+                setFormData({
+                    name: '',
+                    email: '',
+                    message: '',
+                });
+            }
+            else{
+                alert('Your data is already in our system. we will contact you please be updated');
+                // Reset form data to clear the inputs
+                setFormData({
+                    name: '',
+                    email: '',
+                    message: '',
+                });
+            }
+        }catch(error){
+            console.error('Error submitting form: ', error)
+            alert('Something went wrong. Please try again later. ')
+        }
+
+       
     };
 
   return (
