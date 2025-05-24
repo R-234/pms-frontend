@@ -41,7 +41,7 @@
     color: white;
     padding: 20px 10px;
     position: sticky;
-    top: 83px;
+    top: 65px;
     left: 0;
     z-index: 1;
     display: flex;
@@ -52,7 +52,7 @@
     display: inline;
     border: 1px solid #b6b6b6;
     color: #b6b6b6;
-    padding: 2px 20px;
+    /* padding: 2px 20px; */
     
 }
 

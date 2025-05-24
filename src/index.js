@@ -20,6 +20,7 @@ root.render(
         <ErrorBoundary>
             {/* Suspense for Lazy Loading */}
             <Suspense fallback={<LoadingSpinner message="Please wait, loading app..." />}>
+                {/* <LoadingSpinner message="Please wait, loading app..." /> */}
                 <App />
             </Suspense>
         </ErrorBoundary>
