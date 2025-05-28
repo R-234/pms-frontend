@@ -9,7 +9,7 @@ import logo from "../assets/images/logo.png"
 import { Link , useLocation} from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faAngleDown, faHouse, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown, faHouse, faCircleUser, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
 
 
 
@@ -150,7 +150,7 @@ const Navbar = () => {
                         {showGoToSwiftboard ? (
                             <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard</a></li>
                         ):(
-                            <li className='animated-button'><a className="nav-link link-btn" href="/login">Login Portal</a></li>
+                            <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"><FontAwesomeIcon style={{fontSize:'30px'}} icon={faCircleUser} /> <span> Login Portal</span></a></li>
                         )}      
                     </ul>                     
                 </div>
