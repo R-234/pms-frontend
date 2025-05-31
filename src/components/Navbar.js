@@ -62,9 +62,7 @@ const getUserIp = async () => {
         const ip = ipRes.data.ip;
 
         const alreadySent = localStorage.getItem("visitSent");
-  if (alreadySent) return;
-
-    localStorage.setItem("visitSent", "true");
+  if (alreadySent) return;   
     
 
   if ("geolocation" in navigator) {
@@ -88,6 +86,7 @@ const getUserIp = async () => {
         location: "Not supported"
     });
   }
+  localStorage.setItem("visitSent", "true");
 
 
       } catch (error) {
