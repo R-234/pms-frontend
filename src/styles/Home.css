@@ -218,6 +218,7 @@
  }
 
 
+
  /* effect next click */
  .carousel.next .list .item:nth-child(1) img{
     width: 150px;
@@ -533,10 +534,10 @@ kisi k jaane k baad */
     gap: 20px;
     justify-content: center;
 }
-.section1 h2{
+/* .section1 h2{
     text-align: center;
     margin-top: 15px;
-}
+} */
 .carousel-height{
     height: 700px;
 }
@@ -545,4 +546,67 @@ kisi k jaane k baad */
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+#work-sample  h3{
+    text-align: center;
+    font-size: 18px;
+}
+
+.sub-heading{
+    text-align: center;
+    margin-top: 3.5rem;
+}
+
+.sample-work{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 1300px;
+}
+.sample-work > div {
+    flex: 1 1 calc(33.33% - 20px); /* 3 items in a row with gap */
+    box-sizing: border-box;
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+}
+.sample-work img{
+    min-width: 300px;
+    width: 100%;
+}
+.work-heading{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.subHeading-icon{
+    color: red;
+    font-size: 1.5rem;
+    position: relative;
+    /* width: 10%; */
+}
+.subHeading-icon::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5rem;
+    height: 2px;
+    background: red;
+    right: 25px;
+}
+.subHeading-icon::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5rem;
+    height: 2px;
+    background: red;
+    left: 25px;
+}
+
+#section1{
+    background: #e9e9e9;
+    padding: 2rem 1.5rem 24px;
 }

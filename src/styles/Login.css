@@ -5,9 +5,8 @@ section .login-menu{
     background-color: rgb(0, 0, 0);
 }
 
-section .login-menu::before{
+/* section .login-menu::before{
     content: '';
-    background-image: url('../assets/images/backimg.png');
     top: 0;
     left: 0;
     width: 100%;
@@ -18,7 +17,7 @@ section .login-menu::before{
     background-size: cover;
     opacity: 0.5;
     
-}   
+}    */
 #btn-size{
     border: none;
     font-size: 14px;

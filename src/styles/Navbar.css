@@ -201,10 +201,36 @@
     position: absolute;
     right: 35px;
 }
-.cmn-btn-dark{
+.cmn-btn-dark {
     border: 1px solid rgb(238, 36, 36);
-    color: red;;
+    color: red;
+    
+    
 }
+.pulse-dart{
+    font-weight: bold;
+    padding: 10px 20px;
+    cursor: pointer;
+    animation: focusPulse 1.5s infinite ease-in-out;
+
+}
+
+/* Keyframes for pulsing + glow effect */
+@keyframes focusPulse {
+    0% {
+        /* border: 2px solid white; */
+        background: transparent;
+    }
+    90% {
+        /* border: 2px solid rgb(255, 0, 0); */
+        background: #ffffffdb;
+    }
+    100% {
+        /* border: 2px solid white; */
+        background: transparent;
+    }
+}
+
 
 
 .cmn-btn{
@@ -220,10 +246,9 @@
     color: rgb(255, 255, 255);
     background: red;
 }
-/* #drop-access{
+
     
 
-} */
 #visiblity{
     visibility: hidden;
     opacity: 0;

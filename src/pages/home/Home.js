@@ -1,6 +1,10 @@
 import React, {useEffect} from 'react'
 import { Link } from 'react-router-dom';
 
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBuilding} from '@fortawesome/free-solid-svg-icons';
+
+
 import '../../styles/Home.css'
 
 import carousel1 from '../../assets/images/carousel1.jpg'
@@ -8,6 +12,10 @@ import carousel2 from '../../assets/images/carousel2.jpg'
 import carousel3 from '../../assets/images/carousel3.jpg'
 import carousel4 from '../../assets/images/carousel4.jpg'
 import carousel5 from '../../assets/images/carousel5.jpg'
+
+import workSample1 from '../../assets/images/workSample1.jpg'
+import workSample2 from '../../assets/images/workSample2.jpg'
+import workSample3 from '../../assets/images/workSample3.jpg'
 
 
 
@@ -66,7 +74,9 @@ export default function Home() {
           <div className="carousel">
             <div className="list">
                 <div className="item">
-                <img className='zoom-out' src={carousel4} alt=""/>
+                <img style={{
+    backgroundColor: '#f0f0f0', // jab tak image load nahi hoti
+  }} className='zoom-out' src={carousel4} alt=""/>
                     <div className="content">
                         <div className="author">SWIFTBOARD</div>
                         <div className="title">WELCOME TO</div>
@@ -86,7 +96,9 @@ export default function Home() {
                 </div>
 
                 <div className="item">
-                    <img src={carousel2} alt=""/>
+                    <img style={{
+    backgroundColor: '#f0f0f0', // jab tak image load nahi hoti
+  }} src={carousel2} alt=""/>
                     <div className="content">
                         <div style={{letterSpacing: '4px'}} className="author">Your project, our promise.</div>
                         <div className="title">BRIGING PRECISION TO YOUR</div>
@@ -106,7 +118,9 @@ export default function Home() {
                 </div>
 
                 <div className="item">
-                    <img src={carousel1} alt=""/>
+                    <img style={{
+    backgroundColor: '#f0f0f0', // jab tak image load nahi hoti
+  }} src={carousel1} alt=""/>
                     <div className="content">
                         <div className="author">ACCURACY</div>
                         <div className="title">FROM CONCEPT TO</div>
@@ -126,7 +140,9 @@ export default function Home() {
                 </div>
 
                 <div className="item">
-                    <img src={carousel3} alt=""/>
+                    <img style={{
+    backgroundColor: '#f0f0f0', // jab tak image load nahi hoti
+  }} src={carousel3} alt=""/>
                     <div className="content">
                         <div className="author">PROJECTS?</div>
                         <div className="title">SPEED MEETS</div>
@@ -146,7 +162,9 @@ export default function Home() {
                 </div>
 
                 <div className="item">
-                    <img src={carousel5} alt=""/>
+                    <img style={{
+    backgroundColor: '#f0f0f0', // jab tak image load nahi hoti
+  }} src={carousel5} alt=""/>
                     <div className="content">
                         <div className="author">FAQ'S?</div>
                         <div className="title">TAILORED SOLUTIONS FOR EVERY</div>
@@ -211,9 +229,51 @@ export default function Home() {
             
             <div className="time"></div>
         </div>  
+
+
+       
+<section id='section1'>
+  <div id='work-sample'>
+    <div className='work-heading'>
+      <h2 className="sub-heading">Some Glimpses of Our Work</h2>
+       <div className='subHeading-icon'><FontAwesomeIcon  icon={faBuilding} /></div>
+      <br />
+    </div>
+    <div className='sample-work'>
+
+      <div>
+        <h3>PDF Markups</h3>
+        <div>
+          <img src={workSample1} alt="" />
+        </div>
+      </div>
+
+      <div>
+        <h3>PDF Markups</h3>
+        <div>
+          <img src={workSample2}alt="" />
+        </div>
+      </div>
+
+      <div>
+        <h3>PDF Markups</h3>
+        <div>
+          <img src={workSample3} alt="" />
+        </div>
+      </div>
+     
+    </div>
+  </div>
+</section>
+
+
         {/* section for services */}
         <div className='section1'>
-            <h2>SERVICES</h2>
+            <div className='work-heading'>
+              <h2 className="sub-heading">SERVICES</h2>
+               <div className='subHeading-icon'><FontAwesomeIcon  icon={faBuilding} /></div>
+              <br />
+            </div>
           <div id='service'>
             <div className='service-item' id='Lumber-est'>
               <div>
@@ -281,6 +341,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+
+
+ 
       </>
   )
 }

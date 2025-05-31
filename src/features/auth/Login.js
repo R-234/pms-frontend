@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleXmark, faUser, faXmark, faLockOpen} from '@fortawesome/free-solid-svg-icons';
+import { faCircleXmark, faUser, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
 
 
 import loginimg from "../../assets/images/loginimg.png"
@@ -348,7 +348,7 @@ const handleResetPassword = async(e) => {
                 </p>
                 <div>
                   <Link className='cmn-btn cmn-btn-light-fill' onClick={toggleOpenLogin} to = "#!">Login</Link>
-                  <Link className='cmn-btn cmn-btn-dark' to = "/registration">Register!</Link>
+                  <Link className='cmn-btn cmn-btn-dark pulse-dart' to = "/registration">Register <FontAwesomeIcon icon={faArrowRightLong} /></Link>
                 </div>
               </div>
             </div>
