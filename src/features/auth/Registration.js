@@ -1,4 +1,4 @@
-import React, { useState, useEffect   } from "react";
+import { useState, useEffect   } from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faAnglesLeft, faAnglesRight} from '@fortawesome/free-solid-svg-icons';
@@ -216,13 +216,9 @@ const RegistrationForm = () => {
   
   useEffect(() => {
     if ("geolocation" in navigator) {
-      // const startTime = performance.now(); // Start timing
       
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          // const endTime = performance.now(); // End timing
-          // console.log(`Location fetched in ${endTime - startTime} milliseconds`);
-  
           setLocation({
             lat: position.coords.latitude,
             lon: position.coords.longitude,

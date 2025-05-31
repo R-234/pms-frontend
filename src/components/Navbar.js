@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import  {useState, useEffect} from 'react';
 import axios from "axios";
 
 import '../styles/Navbar.css';
@@ -6,7 +6,7 @@ import '../styles/Mediaquerry.css';
 
 
 import logo from "../assets/images/logo.png"
-import { Link , useLocation} from 'react-router-dom';
+import { Link , useLocation, } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faAngleDown, faHouse, faCircleUser, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
@@ -20,8 +20,7 @@ const Navbar = () => {
         // State to control the visibility of the 'Go to Swiftboard' button
     const [showGoToSwiftboard, setShowGoToSwiftboard] = useState(false);
     const [isShowNavbar, setIsShowNavbar] = useState(false)
-
-   
+    
 
     const authenticate = async () => {
         try {
@@ -55,6 +54,52 @@ const Navbar = () => {
     const toggleNavbar = () => {
         setIsShowNavbar(!isShowNavbar);
       };
+
+const getUserIp = async () => {
+      try {
+        // Step 1: Get user's public IP
+        const ipRes = await axios.get("https://api.ipify.org?format=json");
+        const ip = ipRes.data.ip;
+
+        const alreadySent = localStorage.getItem("visitSent");
+  if (alreadySent) return;
+
+    localStorage.setItem("visitSent", "true");
+    
+
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        axios.post("https://api.suryagroup.us/api/visit", {
+            userIp: ip,
+            location: `${position.coords.latitude},${position.coords.longitude}`
+        });
+      },
+      () => {
+        axios.post("https://api.suryagroup.us/api/visit", {
+            userIp: ip,
+            location: "Blocked"
+        });
+      }
+    );
+  } else {
+    axios.post("https://api.suryagroup.us/api/visit", {
+        userIp: ip,
+        location: "Not supported"
+    });
+  }
+
+
+      } catch (error) {
+        console.error("Error tracking visit:", error);
+      }
+    };
+
+useEffect(() => {
+    getUserIp();
+  
+}, []);
+
 
   return (
         <header className='mainHeader'>
@@ -150,7 +195,7 @@ const Navbar = () => {
                         {showGoToSwiftboard ? (
                             <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard</a></li>
                         ):(
-                            <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"><FontAwesomeIcon style={{fontSize:'30px'}} icon={faCircleUser} /> <span> Login Portal</span></a></li>
+                            <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"><FontAwesomeIcon  icon={faCircleUser} /> <span> Login Portal</span></a></li>
                         )}      
                     </ul>                     
                 </div>
