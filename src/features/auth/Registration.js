@@ -288,9 +288,9 @@ const RegistrationForm = () => {
             {step === 2 && (
               <div>
                 {formData.role === "client"?(
-                  <h2>Step 2: Client Business Details</h2>
+                  <h2 style={{color: "green"}}>Step 2: Client Business Details</h2>
                 ):(
-                  <h2>Step 2: Admin Business Details</h2>
+                  <h2 style={{color: "green"}}>Step 2: Admin Business Details</h2>
                 )}
                 <p className="notice">Note: Please provide accurate company details during registration, including name, business type, and location, to ensure seamless account approval.</p>
                 <div className="reg-box">

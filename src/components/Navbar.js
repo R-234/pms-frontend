@@ -9,7 +9,7 @@ import logo from "../assets/images/logo.png"
 import { Link , useLocation, } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faAngleDown, faHouse, faCircleUser, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown, faHouse, faArrowRightLong, faCircleUser, faUserGroup, faBlog, faEnvelope, faGears } from '@fortawesome/free-solid-svg-icons';
 
 
 
@@ -192,7 +192,7 @@ useEffect(() => {
                       
                         
                         {showGoToSwiftboard ? (
-                            <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard</a></li>
+                            <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard <FontAwesomeIcon icon={faArrowRightLong} bounce /> </a></li>
                         ):(
                             <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"><FontAwesomeIcon  icon={faCircleUser} /> <span> Login Portal</span></a></li>
                         )}      
