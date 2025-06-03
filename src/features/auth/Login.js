@@ -159,7 +159,7 @@ const handleResetPassword = async(e) => {
   return (
 
       <section>
-        <div className='main-width'>    
+        <div >    
         <div className='login-popup'>        
           <div>
             {/* <span className='snap' onClick={toggleUnblur}>X</span> */}
