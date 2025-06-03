@@ -1,7 +1,7 @@
 import { useState, useEffect   } from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAnglesLeft, faAnglesRight} from '@fortawesome/free-solid-svg-icons';
+import { faAnglesLeft, faAnglesRight, faSpinner} from '@fortawesome/free-solid-svg-icons';
 
 import img from "../../assets/images/register.png";
 import "./../swiftboard/styles/RegistrationForm.css";
@@ -287,7 +287,11 @@ const RegistrationForm = () => {
             )}
             {step === 2 && (
               <div>
-                <h2>Step 2: Business Details</h2>
+                {formData.role === "client"?(
+                  <h2>Step 2: Client Business Details</h2>
+                ):(
+                  <h2>Step 2: Admin Business Details</h2>
+                )}
                 <p className="notice">Note: Please provide accurate company details during registration, including name, business type, and location, to ensure seamless account approval.</p>
                 <div className="reg-box">
                     <div className = "reg-field">
@@ -502,7 +506,7 @@ const RegistrationForm = () => {
 
                       {isCreatingAccount ? (
                         <button type="submit" disabled onClick={handleSubmit} className="reg-btn">
-                            Creating ...
+                            Creating <FontAwesomeIcon icon={faSpinner} spinPulse />
                         </button>
 
                       ):(

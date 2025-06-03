@@ -5,11 +5,12 @@ import '../../styles/contact.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPhone } from '@fortawesome/free-solid-svg-icons';
 import {faEnvelope} from '@fortawesome/free-solid-svg-icons';
-import {faLocationDot} from '@fortawesome/free-solid-svg-icons';
+import {faLocationDot, faSpinner} from '@fortawesome/free-solid-svg-icons';
 
 import contactUsLogo from './../../assets/images/contactUsLogo.png'
 
 export default function Contact() {
+    const [isLoading, setIsLoading] = useState(false)
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -26,6 +27,7 @@ export default function Contact() {
 
     const handleSubmit = async (e) => {        
         e.preventDefault();
+        setIsLoading(true)
 
         try{
             const response =  await axios.post( 'https://api.suryagroup.us/contactUsForm' , formData )
@@ -51,7 +53,7 @@ export default function Contact() {
             console.error('Error submitting form: ', error)
             alert('Something went wrong. Please try again later. ')
         }
-
+        setIsLoading(false)
        
     };
 
@@ -151,7 +153,11 @@ export default function Contact() {
                                         >
                                         </textarea>
                                     </div>
-                                    <button type='submit'>Submit</button>
+                                    {isLoading?(
+                                        <button type='submit'><FontAwesomeIcon icon={faSpinner} spinPulse /></button>
+                                    ):(
+                                        <button type='submit'>Submit</button>
+                                    )}
                                 </form>
 
                             </div>
