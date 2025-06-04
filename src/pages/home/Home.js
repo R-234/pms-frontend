@@ -1,5 +1,7 @@
 import React, {useEffect} from 'react'
 import { Link } from 'react-router-dom';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBuilding} from '@fortawesome/free-solid-svg-icons';
@@ -68,6 +70,13 @@ export default function Home() {
       clearTimeout(runTimeOut);
     };
   }, []);
+
+  useEffect(() => {
+      AOS.init({
+        duration: 1000, // animation duration in ms
+        once: true,     // animate only once when scrolled into view
+      });
+    }, []);
  
   return (
         <>
@@ -184,7 +193,7 @@ export default function Home() {
                 </div>
             </div>
 
-            <div className="thumbnail">
+            <div data-aos="fade-left" className="thumbnail">
                 <div className="item">
                     <img src={carousel2} alt=""/>
                     <div className="content">
@@ -232,7 +241,7 @@ export default function Home() {
 
 
        
-<section id='section1'>
+{/* <section id='section1'>
   <div id='work-sample'>
     <div className='work-heading'>
       <h2 className="sub-heading">Some Glimpses of Our Work</h2>
@@ -264,7 +273,7 @@ export default function Home() {
      
     </div>
   </div>
-</section>
+</section> */}
 
 
         {/* section for services */}
@@ -275,7 +284,7 @@ export default function Home() {
               <br />
             </div>
           <div id='service'>
-            <div className='service-item' id='Lumber-est'>
+            <div data-aos="fade-right" className='service-item' id='Lumber-est'>
               <div>
                 <h3>Lumber Estimation</h3>
                 <p>We provide a precise count of every piece of lumber needed, ensuring that your project is supplied with exactly the right amount. This not only helps reduce material waste but also keeps your project within budget. Our detailed quantity calculations include:
@@ -283,7 +292,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/lumber-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item' id='flooring-est'>
+            <div data-aos="fade-down" className='service-item' id='flooring-est'>
               <div>
                 <h3>Flooring Estimation</h3>
                 <p>We offer precise material takeoff services for a variety of flooring types, ensuring that your project has the exact quantities needed for a seamless installation. Our takeoff includes:.
@@ -291,7 +300,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/flooring-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='Painting-est'>
+            <div data-aos="fade-left" className='service-item'id='Painting-est'>
               <div>
                 <h3>Painting Estimation</h3>
                 <p>Our painting takeoff services provide an exact calculation of all materials required, ensuring you have the right amount of paint and supplies for every surface. We include.
@@ -299,7 +308,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/painting-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='Siding-est'>
+            <div data-aos="fade-up" className='service-item'id='Siding-est'>
               <div>
                 <h3>Siding Estimation</h3>
                 <p>We meticulously analyze project blueprints to offer a comprehensive breakdown of Siding materials required, ensuring every piece is accounted for. Our takeoff services cover.
@@ -307,7 +316,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/siding-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='Roofing-est'>
+            <div data-aos="fade-right" className='service-item'id='Roofing-est'>
               <div>
                 <h3>Roofing Estimation</h3>
                 <p>Our roofing takeoff services provide a thorough breakdown of all materials required for your project, ensuring that every component is accounted for. We.
@@ -315,7 +324,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/roofing-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='MEP-est'>
+            <div data-aos="fade-left" className='service-item'id='MEP-est'>
               <div>
                 <h3>MEP Estimation</h3>
                 <p>Our MEP estimation services include a detailed breakdown of all materials needed for the mechanical, electrical, and plumbing components of your project.
@@ -323,7 +332,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/mep-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='Electrical-est'>
+            <div data-aos="fade-up" className='service-item'id='Electrical-est'>
               <div>
                 <h3>Electrical Estimation</h3>
                 <p> We're here to ensure your electrical projects are powered up with accuracy, efficiency, ..
@@ -331,7 +340,7 @@ export default function Home() {
                 <Link className='cmn-btn cmn-btn-dark' to = "/services/electrical-estimation">Read More</Link>
               </div>
             </div>
-            <div className='service-item'id='Hardware-est'>
+            <div data-aos="fade-right" className='service-item'id='Hardware-est'>
               <div>
                 <h3>Openings & Hardware</h3>
                 <p>we turn the complexity of openings and hardware estimation into a masterpiece of precision! Whether you're dealing with doors that ...

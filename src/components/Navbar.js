@@ -1,5 +1,7 @@
 import  {useState, useEffect} from 'react';
 import axios from "axios";
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 import '../styles/Navbar.css';
 import '../styles/Mediaquerry.css';
@@ -14,6 +16,7 @@ import { faAngleDown, faHouse, faArrowRightLong, faCircleUser, faUserGroup, faBl
 
 
 const Navbar = () => {
+
 
     const location = useLocation();
     const getActiveClass = (path) => (location.pathname === path ? 'active' : '');
@@ -96,8 +99,14 @@ const getUserIp = async () => {
 
 useEffect(() => {
     getUserIp();
+    AOS.init({
+      duration: 1000, // animation duration in ms
+      once: true,     // animate only once when scrolled into view
+    });
   
 }, []);
+
+ 
 
 
   return (
@@ -118,10 +127,10 @@ useEffect(() => {
                    
                 </div>
                 <div id='top-bar'>
-                    <div> <a className='link-btn' href='mailto:email@example.com'>Info@suryagroup.us</a></div>
-                    <div><a className='link-btn' href="tel:+18163369313">+18163369313</a>
-</div>
-                    <div className='nav-icon'>
+                    
+                    <div data-aos = "fade-left" > <a className='link-btn' href='mailto:email@example.com'>Info@suryagroup.us</a></div>
+                    <div data-aos = "fade-left" ><a className='link-btn' href="tel:+18163369313">+18163369313</a></div>
+                    <div data-aos = "fade-right" className='nav-icon'>
                         <a href="https://www.linkedin.com/company/suryagroupestimation" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon id='linkedn-hidden' icon={faLinkedin} beatFade size='1x'/>
                         
                         </a>
@@ -130,7 +139,7 @@ useEffect(() => {
                 </div>
                 
 
-                <div className={`header-box ${isShowNavbar? 'openHeader': 'closeHeader'}`}>
+                <div data-aos="fade-down" className={`header-box ${isShowNavbar? 'openHeader': 'closeHeader'}`}>
                     
                     <ul className={`nav-ele `}>
                     {/* <div className='left-nav-heading'>

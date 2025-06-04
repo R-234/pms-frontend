@@ -35,6 +35,8 @@ import Blog from './pages/blog/Blog';
 import './App.css';
 import ApproveUser from './features/auth/ApproveUser';
 function App() {
+
+  
     const SEO = ({ title, description, keywords }) => (
       <Helmet>
           <title>{title}</title>
