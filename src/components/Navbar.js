@@ -17,7 +17,6 @@ import { faAngleDown, faHouse, faArrowRightLong, faCircleUser, faUserGroup, faBl
 
 const Navbar = () => {
 
-
     const location = useLocation();
     const getActiveClass = (path) => (location.pathname === path ? 'active' : '');
         // State to control the visibility of the 'Go to Swiftboard' button
@@ -106,7 +105,8 @@ useEffect(() => {
   
 }, []);
 
- 
+const isMobile = window.innerWidth < 678; // Or use state + useEffect
+
 
 
   return (
@@ -139,7 +139,7 @@ useEffect(() => {
                 </div>
                 
 
-                <div data-aos="fade-down" className={`header-box ${isShowNavbar? 'openHeader': 'closeHeader'}`}>
+                <div{...(!isMobile ? { 'data-aos': 'fade-down' } : {})}  className={`header-box ${isShowNavbar? 'openHeader': 'closeHeader'}`}>
                     
                     <ul className={`nav-ele `}>
                     {/* <div className='left-nav-heading'>

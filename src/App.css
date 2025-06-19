@@ -45,8 +45,9 @@
 /* phone media query */
 @media only screen and (max-width: 768px) {
 
-
-  
+.text-justify{
+  text-align: justify;
+}  
 
   .carousel .list .item .content .title, .carousel .list .item .content .topic {
     font-weight: bold;

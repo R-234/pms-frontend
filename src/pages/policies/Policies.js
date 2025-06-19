@@ -25,7 +25,7 @@ export default function Policies() {
 
   return (
     <section>
-    <div className='main-width policy'>
+    <div className='main-width policy text-justify'>
         <div id='privacy_policy'>
         <h1>Privacy Policy</h1>
         <p>Welcome to Suryagroup. Your privacy is important to us, and we are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data when you use our services.</p>

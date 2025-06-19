@@ -110,7 +110,7 @@ export default function Contact() {
                                         width='100'
                                     />
                                 </div>
-                                <div className='contact-para'>We are always eager to hear from you! Whether you have questions, suggestions, or would like to discuss how we can assist you, feel free to get in touch. Our team is committed to providing timely support and addressing all inquiries with care. Your feedback is valuable to us as it helps us improve and serve you better. Simply fill out the form, and we will get back to you as soon as possible. Let’s connect and make great things happen!
+                                <div className='contact-para text-justify'>We are always eager to hear from you! Whether you have questions, suggestions, or would like to discuss how we can assist you, feel free to get in touch. Our team is committed to providing timely support and addressing all inquiries with care. Your feedback is valuable to us as it helps us improve and serve you better. Simply fill out the form, and we will get back to you as soon as possible. Let’s connect and make great things happen!
 
 </div>
                             </div>

@@ -18,7 +18,7 @@ export default function Footer() {
 
           <div className="footer-item">
             <h3>About Us</h3>
-              <p>We are your Trusted Partner for Building Estimation and Modelling Services.
+              <p className='text-justify'>We are your Trusted Partner for Building Estimation and Modelling Services.
               At Surya Group, we specialize in providing comprehensive estimation and modelling services tailored to meet the needs of contractors, architects, engineers, property owners, builders, and service providers across the United States & other North American States
               </p>
               <p>This site was developed and maintaine by Mr. Suraj singh
