@@ -344,6 +344,7 @@ const RegistrationForm = () => {
                           <option value="Concrete masonry work">Concrete masonry work</option>
                           <option value="Electrical Contractor ">Electrical Contractor </option>
                           <option value="MEP Contractor  ">MEP Contractor  </option>
+                          <option value="Wholesale Building Material  ">Wholesale Building Material</option>
                           <option value="Other"> Other </option>
                         </select>
                     </div>
