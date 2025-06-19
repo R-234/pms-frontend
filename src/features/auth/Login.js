@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleXmark, faUser, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
+import { faCircleXmark, faUser, faSpinner, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
 
 
 import loginimg from "../../assets/images/loginimg.png"
@@ -165,9 +165,8 @@ const handleResetPassword = async(e) => {
             {/* <span className='snap' onClick={toggleUnblur}>X</span> */}
             <FontAwesomeIcon className='snap' onClick={toggleUnblur} icon={faXmark} />
           </div>
-          {loading ? (
-                <LoadingSpinner message="Authenticating, please wait..." status='success' />
-                ) : (
+          
+          
               <div className='login-item'>
                 <div  className='login-vactorimg'>
                   <img src={loginimg} width="250px" alt="" />
@@ -271,7 +270,13 @@ const handleResetPassword = async(e) => {
                         </div >
                         <div className ='form-sub-ele'><Link onClick={()=>(setResetPass(true))}  to="#!" className='rmv-decoration'>Forgot password?</Link></div>
                         <div id='login-btn-out'>
-                          <button style={{border: 'none'}} className='cmn-btn cmn-btn-light-fill' type='submit'>Log In</button>
+                          <button style={{border: 'none'}} className='cmn-btn cmn-btn-light-fill' type='submit'>
+                            {loading? (
+                              <>
+                              <FontAwesomeIcon icon={faSpinner} spinPulse /> Loging In...
+                              </>
+                            ):(<span>Log In</span>)}
+                          </button>
                         </div>
                         <div className='form-sub-ele'>
                           <p>Don't have an account? <Link to="/registration" className='rmv-decoration'>Register!</Link></p>
@@ -285,8 +290,8 @@ const handleResetPassword = async(e) => {
               
               
               </div>
-                )}
-            </div>
+
+          </div>
 
 
 
