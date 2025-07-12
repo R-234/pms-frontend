@@ -2,11 +2,12 @@
 
 // src/components/Login.js
 import React, { useState, useEffect } from 'react';
+import {useAlert} from '../../context/AlertContext'
 import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleXmark, faUser, faSpinner, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
+import {faUser, faSpinner, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
 
 
 import loginimg from "../../assets/images/loginimg.png"
@@ -14,13 +15,12 @@ import loginimg from "../../assets/images/loginimg.png"
 import "../../styles/Login.css"
 import LoadingSpinner from '../../components/LoadingSpinner';
 const Login = () => {
- 
+  const { showAlert } = useAlert();
 
   const [email, setEmail] = useState('');
   const [resetEmail, setResetEmail] = useState('');
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [loginAlert, setLoginAlert] = useState("")
   const [loading, setLoading] = useState(false);
   const [resetPass,setResetPass] = useState(false);
   const [otp, setOtp] = useState("");
@@ -31,6 +31,7 @@ const Login = () => {
     
     const handleSubmit = async (e) => {
       e.preventDefault();
+      
       setLoading(true); // Show spinner while request is processing
       try {
           const response = await axios.post(
@@ -40,27 +41,29 @@ const Login = () => {
           );
 
           if (response.data.token) {
+            showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
             localStorage.setItem("authToken", response.data.token); // Store token manually
-        }
+          }
   
           window.location.href = response.data.redirectURL;
   
       } catch (error) {
           if (error.response) {
               const message = error.response.data.message || "Login failed. Please try again.";
-              setLoginAlert(message)
+              const type = error.response.data.type || "error";
+              showAlert({ type, message });
               // alert(message)
              
           } else if (error.request) {
-            setLoginAlert("Network problem: Please check your connection and try again.")
+            showAlert({ type: 'warning', message : "Network problem: Please check your connection and try again."});
             
           }else {
-            setLoginAlert("Login error: We are fixing server problem please login again an hour")
+            showAlert({ type: 'error', message : "Login error: We are fixing server problem please login again an hour"});            
           }
       }finally {
         setLoading(false); // Hide the spinner once done
-        setEmail(''); 
-        setPassword('');
+        // setEmail(''); 
+        // setPassword('');
     }
   };
 
@@ -74,9 +77,11 @@ const Login = () => {
         }
     }catch(error){
       if(error.response){
-        alert(error.response.data.message)
+        showAlert({ type: error.response.data.type, message: error.response.data.message });
+        
       }else{
         alert("Error sending OTP:", error);
+        showAlert({ type: 'error', message: 'Error sending OTP' });
       }
       setOtpbtnvalue('Send Code')
       
@@ -93,14 +98,14 @@ const handleResetPassword = async(e) => {
       try{        
         const resetResponse = await axios.post("https://api.suryagroup.us/resetPassword", { email:resetEmail, newPassword });
         if (resetResponse.data.success) {
-          alert(resetResponse.data.message)
+          showAlert({ type: resetResponse.data.type , message : resetResponse.data.message});
           setOtpSent(false)
           setNewPassword('')
           setOtp('')
           toggleUnblur()
         }
       } catch{
-        alert('server not responsed')
+        showAlert({ type: 'error', message: 'server not responsed' });
       }   
      
 
@@ -108,9 +113,9 @@ const handleResetPassword = async(e) => {
     } 
   } catch (error) {
     if(error.response){
-      alert(error.response.data.message)
+      showAlert({ type: error.response.data.type , message: error.response.data.message });
     }else{
-      alert("Error verifying OTP:", error);
+      showAlert({ type: 'error' , message: 'Error verifying OTP' });
     }
 
   
@@ -142,19 +147,6 @@ const handleResetPassword = async(e) => {
   }
 
 
-
-
-   // Automatically clear the alert after 3 seconds
-   useEffect(() => {
-    if (loginAlert) {
-        const timer = setTimeout(() => {
-            setLoginAlert(""); // Clear the alert after 3 seconds
-        }, 5000);
-
-        // Clean up the timer on component unmount
-        return () => clearTimeout(timer);
-    }
-}, [loginAlert]);
     
   return (
 
@@ -364,17 +356,6 @@ const handleResetPassword = async(e) => {
               <ReactPlayer className="responsive-video" url="https://youtu.be/sYZktYkx68c?si=Fy1Zj-i3Qnb30w1Z" autoPlay  loop />
             </div>
 
-
-            {loginAlert && (
-                  <div className='alert-info'>
-                    <FontAwesomeIcon style={{marginRight:"15px"}} icon={faCircleXmark} />
-                      {loginAlert}
-                      <div className='alert-bar'></div>
-                  </div>
-              )}
-          
-
-           
 
 
           </div>

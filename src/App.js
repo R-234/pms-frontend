@@ -1,6 +1,8 @@
 import React from 'react';
 import '../src/styles/Global.css'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AlertProvider } from './context/AlertContext'; // adjust path if needed
+
 import { Helmet } from 'react-helmet';
 
 
@@ -73,7 +75,7 @@ function App() {
   );
   return (
     <Router>
-      
+      <AlertProvider>
       <Routes>
           {/* <Route path="/" element={<><Navbar /><Home /><Footer /></>} /> */}
           <Route path="/" element={<LayoutWrapper title="Construction Estimation Solution | Surya Group" description="Surya Group's Construction Management Platform" keywords="construction, sg, estimation, project management, surya group, construction service, laobr estimate, construction estimate, accurate estimate, construction solution, sg estimation, sg estimating, construction cost calculator, Lumber Estimation, Lumber takeoff, framing estimate, lumber budgeting, cost estimate, Flooring Estimation, flooring estimation, flooring takeoff, flooring material estimate, flooring, painting, painting estimate, paint estimation,paint takeoff, painting takeoff, paint price, paint cost calculator, paint bid, siding, siding estimate, siding estimator, siding invoice, siding takeoff, Roofing Estimation, Roofing takeoff, roof finish, takeoff, mep estimation, mep takeoff, electrical estimating, electrical takeoff, electrical bid, opening takeoff, hardware takeoff, hardware estimate, opening estimate, opening & hardware, suryagroup "><Home /></LayoutWrapper>} />
@@ -116,6 +118,7 @@ function App() {
           <Route path="/services/openings-&-hardware" element={<LayoutWrapper title="Openings & Hardware Estimation - Door & Hardware Takeoff | Surya Group" description="opening Estimation services." keywords="opening estimation, opening takeoff, quality estimate for opening takeoff, how to calculate interior door"><Opening /></LayoutWrapper>} />
 
       </Routes>
+      </AlertProvider>
     </Router>
   );
 }
