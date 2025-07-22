@@ -6,6 +6,7 @@ import {useAlert} from '../../context/AlertContext'
 import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
 import axios from 'axios';
+import textLogo from '../../../src/assets/images/logo_sg.jpg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {faUser, faSpinner, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
 
@@ -23,6 +24,7 @@ const Login = () => {
   const [newPassword, setNewPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [resetPass,setResetPass] = useState(false);
+  const [withOtpLogin,setWithOtpLogin] = useState(false);
   const [otp, setOtp] = useState("");
   const [isOtpSent, setOtpSent] = useState(false);
   const [otpbtnvalue, setOtpbtnvalue] = useState('Send Code');
@@ -120,6 +122,39 @@ const handleResetPassword = async(e) => {
 
   
 }}
+const handleLoginWithOtp = async(e) => {
+  e.preventDefault();
+  try {
+    const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-otp", { email:resetEmail, otp });
+    if (verifyResponse.data.success) {
+
+
+      try{  
+        showAlert({ type: 'success', message: 'Login successfully!' });      
+        const resetResponse = await axios.post("https://api.suryagroup.us/resetPassword", { email:resetEmail, newPassword });
+        if (resetResponse.data.success) {
+          showAlert({ type: resetResponse.data.type , message : resetResponse.data.message});
+          setOtpSent(false)
+          setNewPassword('')
+          setOtp('')
+          toggleUnblur()
+        }
+      } catch{
+        showAlert({ type: 'error', message: 'server not responsed' });
+      }   
+     
+
+      
+    } 
+  } catch (error) {
+    if(error.response){
+      showAlert({ type: error.response.data.type , message: error.response.data.message });
+    }else{
+      showAlert({ type: 'error' , message: 'Error verifying OTP' });
+    }
+
+  
+}}
 
 
 
@@ -133,6 +168,16 @@ const handleResetPassword = async(e) => {
     loginItem.classList.toggle('showing')
   }
   const toggleUnblur = () => {
+
+    if(withOtpLogin){
+      setWithOtpLogin(false);
+      return;
+    }
+    if(resetPass){
+      setResetPass(false);
+      return;
+    }
+
     setOtpbtnvalue('Send Code')
     setResetEmail('')
     const blurItem = document.querySelector('.login-menu')
@@ -151,26 +196,26 @@ const handleResetPassword = async(e) => {
   return (
 
       <section>
-        <div >    
-        <div className='login-popup'>        
-          <div>
-            {/* <span className='snap' onClick={toggleUnblur}>X</span> */}
-            <FontAwesomeIcon className='snap' onClick={toggleUnblur} icon={faXmark} />
-          </div>
-          
-          
-              <div className='login-item'>
-                <div  className='login-vactorimg'>
-                  <img src={loginimg} width="250px" alt="" />
-                </div>
+
+        <div>
 
 
+          <div className='login-popup'>              
+            <div>
+                <FontAwesomeIcon className='snap' onClick={toggleUnblur} icon={faXmark} />
+            </div>
+          
+            <div className='login-item'>
+              <div  className='login-vactorimg'>
+                <img src={loginimg} width="250px" alt="" />
+              </div>
                 {resetPass ? (
                   <>
-                       <div style={{margin: "10px", width: "380px"}}>                 
+                       <div id='login-popup-right' style={{width: "380px"}}>                 
                      
                          <div id='img-sec'>
-                         <FontAwesomeIcon icon={faLockOpen} /><h2 >Forgot Password ?</h2>
+                          <div style={{marginBottom: '1rem'}}><img width={'100px'} src={textLogo} alt="" /></div>
+                         <h2 >Forgot Password ?</h2>
                          </div>
                           <p style={{fontSize: "13px", color: "gray"}}>Enter your email address to receive a code to reset your password.</p>
                          
@@ -233,108 +278,118 @@ const handleResetPassword = async(e) => {
                   </>
                 ):(
                   <>
-                    <div id='login-popup-right' style={{width: '100%'}}>                
-                      <div id='img-sec'>
-                      <FontAwesomeIcon style={{marginBottom: "6px"}} icon={faUser} />
+                    {withOtpLogin ? (
+                      <>                        
+                        <div id='login-popup-right' style={{ width: "380px"}}>                 
+                     
+                         <div id='img-sec'>
+                          <div style={{marginBottom: '1rem'}}><img width={'100px'} src={textLogo} alt="" /></div>
+                         <h2 >Welcome to SwiftBoard</h2>
+                         </div>
+                          <p style={{fontSize: "13px", color: "gray"}}>Enter your email address to receive a code to login your account.</p>
+                         
+
+                         {isOtpSent ? (
+                           <>
+                             <form onSubmit={handleLoginWithOtp}>
+                              <div className='form-sub-ele'>
+                              
+                                <label htmlFor='code' >Verification Code</label>
+                                <input 
+                                  type="number" 
+                                  name="code" 
+                                  value={otp}
+                                  onChange={(e) => setOtp(e.target.value)}
+                                  required />
+
+                              </div>
+
+                              <div id='login-btn-out'>
+                                <button id='btn-size' className="cmn-btn cmn-btn-light-fill" type='submit'>Login</button>
+                              </div>
+                             
+                           </form>
+                           </>
+                         ):(
+                           <>
+                             <form onSubmit={reqOtpPassword}>
+                             <div className='form-sub-ele'>
+                               
+                               <input 
+                                 value={resetEmail}
+                                 onChange={(e) => setResetEmail(e.target.value)}
+                                 type="email"
+                                 placeholder='Registered Email..'
+                                 required 
+                               />
+                             </div>
+                             <div id='login-btn-out'>
+                               <button id='btn-size' className="cmn-btn cmn-btn-light-fill" disabled = {otpbtnvalue === 'Sending'} type='submit'>{otpbtnvalue}</button>
+                             </div>
+                             
+                           </form>
+                           </>
+                         )}
+                         
+                        </div>
+                      </>
+                    ):(
+                      <div id='login-popup-right' style={{width: '100%'}}>                
+                        <div id='img-sec'>
+                        {/* <FontAwesomeIcon style={{marginBottom: "6px"}} icon={faUser} /> */}
+                        <div style={{marginBottom: '1rem'}}><img width={'100px'} src={textLogo} alt="" /></div>
+                        <h2 >Welcome to Swift Board</h2>
+                        </div>
+                        {/* <h2 >Login to Swift Board</h2> */}
+                        
+                        <form onSubmit={handleSubmit}>
+                          <div className='form-sub-ele'>
+                            <label>User email</label>
+                            <input 
+                              type="email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)} 
+                              required 
+                            />
+                          </div>
+                          <div className='form-sub-ele'>
+                            <label>Password</label>
+                            <input
+                              type='password'
+                              name='password'
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)} 
+                              required
+                            />
+                          </div >
+                          <div className ='form-sub-ele'><Link onClick={()=>(setResetPass(true))}  to="#!" className='rmv-decoration'>Forgot password?</Link></div>
+                          <div id='login-btn-out'>
+                            <button style={{border: 'none'}} className='cmn-btn cmn-btn-light-fill' type='submit'>
+                              {loading? (
+                                <>
+                                <FontAwesomeIcon icon={faSpinner} spinPulse /> Loging In...
+                                </>
+                              ):(<span>Log In</span>)}
+                            </button>
+                              <div className ='form-sub-ele'><Link onClick={()=>(setWithOtpLogin(true))}  to="#!" className='rmv-decoration'>Login with OTP?</Link></div>
+                          </div>
+                          <div className='form-sub-ele'>
+                            <p>Don't have an account? <Link to="/registration" className='rmv-decoration'>Register!</Link></p>
+                          </div>
+                        </form>
                       </div>
-                      {/* <h2 >Login to Swift Board</h2> */}
-                      <h2 >Welcome to Swift Board</h2>
-                      
-                      <form onSubmit={handleSubmit}>
-                        <div className='form-sub-ele'>
-                          <label>Username</label>
-                          <input 
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)} 
-                            required 
-                          />
-                        </div>
-                        <div className='form-sub-ele'>
-                          <label>Password</label>
-                          <input
-                            type='password'
-                            name='password'
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)} 
-                            required
-                          />
-                        </div >
-                        <div className ='form-sub-ele'><Link onClick={()=>(setResetPass(true))}  to="#!" className='rmv-decoration'>Forgot password?</Link></div>
-                        <div id='login-btn-out'>
-                          <button style={{border: 'none'}} className='cmn-btn cmn-btn-light-fill' type='submit'>
-                            {loading? (
-                              <>
-                              <FontAwesomeIcon icon={faSpinner} spinPulse /> Loging In...
-                              </>
-                            ):(<span>Log In</span>)}
-                          </button>
-                        </div>
-                        <div className='form-sub-ele'>
-                          <p>Don't have an account? <Link to="/registration" className='rmv-decoration'>Register!</Link></p>
-                        </div>
-                      </form>
-                    </div>
+                    )}
+
+
            
                   </>
                 )}
-              
-              
-              
-              </div>
+            </div>
+
+
 
           </div>
-
-
-
-
-
- {/* <div className='login-popup'>
-        
-          <div>
-            <span className='snap' onClick={toggleUnblur}>X</span>
-          </div>
-          {loading ? (
-                <LoadingSpinner message="Authenticating, please wait..." status='success' />
-                ) : (
-              <div className='login-item'>
-                <div id='img-sec'>
-                  <img className='login-img' src = {logo} alt="" />
-                </div>
-                <h2 >Login to Swift Board</h2>
                 
-                <form onSubmit={handleSubmit}>
-                  <div className='form-sub-ele'>
-                    <label>Username</label>
-                    <input 
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)} 
-                      required 
-                    />
-                  </div>
-                  <div className='form-sub-ele'>
-                    <label>Password</label>
-                    <input
-                      type='password'
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)} 
-                      required
-                    />
-                  </div >
-                  <div className ='form-sub-ele'><Link to="/" className='rmv-decoration'>Forgot password?</Link></div>
-                  <div id='login-btn-out'>
-                    <button className='cmn-btn cmn-btn-dark' type='submit'>Log In</button>
-                  </div>
-                  <div className='form-sub-ele'>
-                    <p>Don't have an account? <Link to="/registration" className='rmv-decoration'>Register!</Link></p>
-                  </div>
-                </form>
-              </div>
-                )}
-            </div> */}
-
-
 
 
           <div className='login-menu'> 
