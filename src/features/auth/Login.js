@@ -20,6 +20,7 @@ const Login = () => {
 
   const [email, setEmail] = useState('');
   const [resetEmail, setResetEmail] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -73,6 +74,7 @@ const Login = () => {
     e.preventDefault();
     try{
       setOtpbtnvalue('Sending...')
+
       const response = await axios.post("https://api.suryagroup.us/sendResetOtp",  { email: resetEmail });
       if (response.data.success) {        
         setOtpSent(true);   
@@ -90,7 +92,29 @@ const Login = () => {
   }
 
 }
-const handleResetPassword = async(e) => {
+  const reqLoginOtp = async(e) => {
+    e.preventDefault();
+    try{
+      setOtpbtnvalue('Sending...')
+
+      const response = await axios.post("https://api.suryagroup.us/loginOtp",  { email_login: loginEmail });
+      if (response.data.success) {        
+        setOtpSent(true);   
+        }
+    }catch(error){
+      if(error.response){
+        showAlert({ type: error.response.data.type, message: error.response.data.message });
+        
+      }else{
+        alert("Error sending OTP:", error);
+        showAlert({ type: 'error', message: 'Error sending OTP' });
+      }
+      setOtpbtnvalue('Send Code')
+      
+  }
+
+}
+  const handleResetPassword = async(e) => {
   e.preventDefault();
   try {
     const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-otp", { email:resetEmail, otp });
@@ -125,22 +149,24 @@ const handleResetPassword = async(e) => {
 const handleLoginWithOtp = async(e) => {
   e.preventDefault();
   try {
-    const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-otp", { email:resetEmail, otp });
+    const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-login-otp", { email:loginEmail, otp });
+    console.log(verifyResponse)
     if (verifyResponse.data.success) {
 
 
       try{  
-        showAlert({ type: 'success', message: 'Login successfully!' });      
-        const resetResponse = await axios.post("https://api.suryagroup.us/resetPassword", { email:resetEmail, newPassword });
-        if (resetResponse.data.success) {
-          showAlert({ type: resetResponse.data.type , message : resetResponse.data.message});
-          setOtpSent(false)
-          setNewPassword('')
-          setOtp('')
-          toggleUnblur()
-        }
+        const loginResponse = await axios.post("https://api.suryagroup.us/login-with-otp", { email:loginEmail, otpToken: verifyResponse.data.otpToken }, { withCredentials: true });
+
+        if (loginResponse.data.token) {
+            showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
+            localStorage.setItem("authToken", loginResponse.data.token); // Store token manually
+          }
+          showAlert({ type: 'success', message: 'Login successfully!' });      
+  
+          window.location.href = loginResponse.data.redirectURL;
+       
       } catch{
-        showAlert({ type: 'error', message: 'server not responsed' });
+        showAlert({success: true, type: 'error', message: 'server not responsed' });
       }   
      
 
@@ -312,12 +338,12 @@ const handleLoginWithOtp = async(e) => {
                            </>
                          ):(
                            <>
-                             <form onSubmit={reqOtpPassword}>
+                             <form onSubmit={reqLoginOtp}>
                              <div className='form-sub-ele'>
                                
                                <input 
-                                 value={resetEmail}
-                                 onChange={(e) => setResetEmail(e.target.value)}
+                                 value={loginEmail}
+                                 onChange={(e) => setLoginEmail(e.target.value)}
                                  type="email"
                                  placeholder='Registered Email..'
                                  required 
