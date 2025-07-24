@@ -148,6 +148,7 @@ const Login = () => {
 }}
 const handleLoginWithOtp = async(e) => {
   e.preventDefault();
+  setLoading(true);
   try {
     const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-login-otp", { email:loginEmail, otp });
     console.log(verifyResponse)
@@ -161,7 +162,6 @@ const handleLoginWithOtp = async(e) => {
             showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
             localStorage.setItem("authToken", loginResponse.data.token); // Store token manually
           }
-          showAlert({ type: 'success', message: 'Login successfully!' });      
   
           window.location.href = loginResponse.data.redirectURL;
        
@@ -177,10 +177,11 @@ const handleLoginWithOtp = async(e) => {
       showAlert({ type: error.response.data.type , message: error.response.data.message });
     }else{
       showAlert({ type: 'error' , message: 'Error verifying OTP' });
-    }
-
-  
-}}
+    }  
+}finally{
+  setLoading(false);
+}
+}
 
 
 
@@ -192,7 +193,16 @@ const handleLoginWithOtp = async(e) => {
     const loginItem = document.querySelector('.login-popup')
     blurItem.classList.toggle('blurred');
     loginItem.classList.toggle('showing')
+
+    setEmail('');
+    setOtp('');
+    setLoginEmail('');
+    setResetEmail('');
+    setNewPassword('');
+    setPassword('');
   }
+
+
   const toggleUnblur = () => {
 
     if(withOtpLogin){
@@ -329,9 +339,17 @@ const handleLoginWithOtp = async(e) => {
                                   required />
 
                               </div>
-
                               <div id='login-btn-out'>
-                                <button id='btn-size' className="cmn-btn cmn-btn-light-fill" type='submit'>Login</button>
+
+                                <button  className='animation-btn cmn-btn cmn-btn-light-fill' type='submit'>
+                                  {loading? (
+                                    <>
+                                    <div class="loader"></div> Loging...
+                                    </>
+                                  ):(<><span> Log In</span></>)}
+                                </button>
+
+
                               </div>
                              
                            </form>
@@ -365,6 +383,7 @@ const handleLoginWithOtp = async(e) => {
                         {/* <FontAwesomeIcon style={{marginBottom: "6px"}} icon={faUser} /> */}
                         <div style={{marginBottom: '1rem'}}><img width={'100px'} src={textLogo} alt="" /></div>
                         <h2 >Welcome to Swift Board</h2>
+                                  
                         </div>
                         {/* <h2 >Login to Swift Board</h2> */}
                         
@@ -390,12 +409,12 @@ const handleLoginWithOtp = async(e) => {
                           </div >
                           <div className ='form-sub-ele'><Link onClick={()=>(setResetPass(true))}  to="#!" className='rmv-decoration'>Forgot password?</Link></div>
                           <div id='login-btn-out'>
-                            <button style={{border: 'none'}} className='cmn-btn cmn-btn-light-fill' type='submit'>
+                            <button  className='animation-btn cmn-btn cmn-btn-light-fill' type='submit'>
                               {loading? (
                                 <>
-                                <FontAwesomeIcon icon={faSpinner} spinPulse /> Loging In...
+                                <div class="loader"></div> Loging...
                                 </>
-                              ):(<span>Log In</span>)}
+                              ):(<><span> Log In</span></>)}
                             </button>
                               <div className ='form-sub-ele'><Link onClick={()=>(setWithOtpLogin(true))}  to="#!" className='rmv-decoration'>Login with OTP?</Link></div>
                           </div>

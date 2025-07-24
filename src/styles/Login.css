@@ -1,3 +1,27 @@
+
+.loader {
+    width: 15px;
+    height: 15px;
+    border: 3px solid #ddd;
+    border-top: 3px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+   
+   
+.animation-btn{
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
 section .login-menu{
     display: flex;
     position: relative;
@@ -42,7 +66,6 @@ section .login-menu .login-content{
 .login-item{
     display: flex;
     border-radius: 8px;
-    border: 1px solid #d5d5d5;
 }
 section .login-menu .login-content:nth-child(1){
     display: flex;
