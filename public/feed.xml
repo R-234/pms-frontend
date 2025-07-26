@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Surya Group Blog</title>
+    <link>https://suryagroup.us/blog</link>
+    <description>Latest updates, strategies, and tips from Surya Group</description>
+    <language>en-us</language>
+
+    <item>
+      <title>Top 10 Contractor Strategies for Success in 2025</title>
+      <link>https://suryagroup.us/blog/top-10-contractor-strategies-2025</link>
+      <pubDate>Fri, 11 Oct 2024 10:00:00 GMT</pubDate>
+      <description>As we approach 2025, the construction industry continues to evolve...</description>
+    </item>
+
+    <item>
+      <title>The Secrets to Winning Construction Bids</title>
+      <link>https://suryagroup.us/blog/secrets-to-winning-bids</link>
+      <pubDate>Mon, 20 May 2024 10:00:00 GMT</pubDate>
+      <description>Tips and strategies to help you win more construction bids...</description>
+    </item>
+
+    <item>
+      <title>Elevate Your Space with the Magic of Color</title>
+      <link>https://suryagroup.us/blog/magic-of-color</link>
+      <pubDate>Tue, 12 Nov 2024 10:00:00 GMT</pubDate>
+      <description>Discover how warm and cool colors reshape your space's mood...</description>
+    </item>
+
+  </channel>
+</rss>
