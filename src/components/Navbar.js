@@ -203,7 +203,7 @@ const isMobile = window.innerWidth < 678; // Or use state + useEffect
                         {showGoToSwiftboard ? (
                             <li className='animated-button'><a className="nav-link link-btn" href="https://swiftboard.suryagroup.us">Go to Swiftboard <FontAwesomeIcon icon={faArrowRightLong} bounce /> </a></li>
                         ):(
-                            <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"><FontAwesomeIcon  icon={faCircleUser} /> <span> Login Portal</span></a></li>
+                            <li className='animated-button'><a style={{display:"flex",alignItems:'center', gap:'10px'}} className="nav-link link-btn" href="/login"> <span> Upload Plan</span></a></li>
                         )}      
                     </ul>                     
                 </div>
