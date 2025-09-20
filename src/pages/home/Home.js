@@ -8,6 +8,9 @@ import { faBuilding} from '@fortawesome/free-solid-svg-icons';
 
 
 import '../../styles/Home.css'
+import GlassComponent from './components/GlassComponent';
+import Services from './components/Services';
+import TrustPartner from './components/TrustPartner'
 
 import carousel1 from '../../assets/images/carousel1.jpg'
 import carousel2 from '../../assets/images/carousel2.jpg'
@@ -274,82 +277,9 @@ export default function Home() {
     </div>
   </div>
 </section> */}
-
-
-        {/* section for services */}
-        <div className='section1'>
-            <div className='work-heading'>
-              <h2 className="sub-heading">SERVICES</h2>
-               <div className='subHeading-icon'><FontAwesomeIcon  icon={faBuilding} /></div>
-              <br />
-            </div>
-          <div id='service'>
-            <div data-aos="fade-right" className='service-item' id='Lumber-est'>
-              <div>
-                <h3>Lumber Estimation</h3>
-                <p>We provide a precise count of every piece of lumber needed, ensuring that your project is supplied with exactly the right amount. This not only helps reduce material waste but also keeps your project within budget. Our detailed quantity calculations include:
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/lumber-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-down" className='service-item' id='flooring-est'>
-              <div>
-                <h3>Flooring Estimation</h3>
-                <p>We offer precise material takeoff services for a variety of flooring types, ensuring that your project has the exact quantities needed for a seamless installation. Our takeoff includes:.
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/flooring-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-left" className='service-item'id='Painting-est'>
-              <div>
-                <h3>Painting Estimation</h3>
-                <p>Our painting takeoff services provide an exact calculation of all materials required, ensuring you have the right amount of paint and supplies for every surface. We include.
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/painting-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-up" className='service-item'id='Siding-est'>
-              <div>
-                <h3>Siding Estimation</h3>
-                <p>We meticulously analyze project blueprints to offer a comprehensive breakdown of Siding materials required, ensuring every piece is accounted for. Our takeoff services cover.
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/siding-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-right" className='service-item'id='Roofing-est'>
-              <div>
-                <h3>Roofing Estimation</h3>
-                <p>Our roofing takeoff services provide a thorough breakdown of all materials required for your project, ensuring that every component is accounted for. We.
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/roofing-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-left" className='service-item'id='MEP-est'>
-              <div>
-                <h3>MEP Estimation</h3>
-                <p>Our MEP estimation services include a detailed breakdown of all materials needed for the mechanical, electrical, and plumbing components of your project.
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/mep-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-up" className='service-item'id='Electrical-est'>
-              <div>
-                <h3>Electrical Estimation</h3>
-                <p> We're here to ensure your electrical projects are powered up with accuracy, efficiency, ..
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/electrical-estimation">Read More</Link>
-              </div>
-            </div>
-            <div data-aos="fade-right" className='service-item'id='Hardware-est'>
-              <div>
-                <h3>Openings & Hardware</h3>
-                <p>we turn the complexity of openings and hardware estimation into a masterpiece of precision! Whether you're dealing with doors that ...
-                </p>
-                <Link className='cmn-btn cmn-btn-dark' to = "/services/openings-&-hardware">Read More</Link>
-              </div>
-            </div>
-          </div>
-        </div>
+      <GlassComponent />
+      <TrustPartner />
+      <Services />
 
 
 
