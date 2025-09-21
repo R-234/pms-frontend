@@ -21,8 +21,8 @@ export default function Footer() {
               <p className='text-justify'>We are your Trusted Partner for Building Estimation and Modelling Services.
               At Surya Group, we specialize in providing comprehensive estimation and modelling services tailored to meet the needs of contractors, architects, engineers, property owners, builders, and service providers across the United States & other North American States
               </p>
-              <p>This site was developed and maintaine by Mr. Suraj singh
-              click <a className='rmv-decoration' style={{cursor: 'alias'}} target='_blank' rel='noreferrer' href="https://surajmehra.netlify.app/">Here</a>  for more detail about developer and contact related queries</p>
+              <p>This website has been thoughtfully developed and maintained by <a className='rmv-decoration' style={{cursor: 'alias'}} target='_blank' rel='noreferrer' href="https://surajmehra.netlify.app/">Mr. Suraj Singh</a> as the Backend Developer, and Mr. Vivek Kumar Bhatt as the Frontend Developer.
+               </p>
               <div className='dark-icon'>
                 <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faYoutube} beatFade size='2x'/></a>
                 <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faFacebook} beatFade size='2x'/></a>
