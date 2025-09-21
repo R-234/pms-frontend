@@ -237,7 +237,6 @@
 
 .contact_header-content {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -379,7 +378,6 @@
 
 .contact_card {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 2rem;
   text-align: center;
@@ -536,7 +534,6 @@
   grid-template-columns: 1fr 1.2fr;
   gap: 2rem;
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
