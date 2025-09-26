@@ -1,9 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './OfferSection.css';
 
 const OfferSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeDetail, setActiveDetail] = useState(null);
+  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [activePanel, setActivePanel] = useState(null);
+  const detailsPanelRef = useRef(null);
+  const actionButtonsRef = useRef([]);
 
   useEffect(() => {
     setIsVisible(true);
@@ -27,6 +31,14 @@ const OfferSection = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  // Handle panel animations
+  useEffect(() => {
+    if (activeDetail && detailsPanelRef.current) {
+      const panel = detailsPanelRef.current;
+      panel.classList.add('active');
+    }
+  }, [activeDetail]);
 
   const actionDetails = {
     learn: {
@@ -88,14 +100,38 @@ const OfferSection = () => {
     }
   };
 
+  const handleActionClick = (action) => {
+    if (activeDetail === action) {
+      setActiveDetail(null);
+      setActivePanel(null);
+    } else {
+      setActiveDetail(action);
+      setActivePanel(action);
+      
+      // Add animation class to the clicked button
+      actionButtonsRef.current.forEach(btn => {
+        if (btn && btn.dataset.action === action) {
+          btn.classList.add('pulse');
+          setTimeout(() => {
+            btn.classList.remove('pulse');
+          }, 600);
+        }
+      });
+    }
+  };
+
+  const toggleForm = () => {
+    setIsFormVisible(!isFormVisible);
+  };
+
   return (
     <div className="offer_container">
       {/* Animated background elements */}
       <div className="offer_animated-bg">
-        <div className="offer_bg-circle offer_bg-circle-1"></div>
-        <div className="offer_bg-circle offer_bg-circle-2"></div>
-        <div className="offer_bg-circle offer_bg-circle-3"></div>
-        <div className="offer_bg-circle offer_bg-circle-4"></div>
+        <div className="offer_bg-shape offer_bg-shape-1"></div>
+        <div className="offer_bg-shape offer_bg-shape-2"></div>
+        <div className="offer_bg-shape offer_bg-shape-3"></div>
+        <div className="offer_bg-shape offer_bg-shape-4"></div>
       </div>
       
       <div className={`offer_content ${isVisible ? 'offer_fade-in' : ''}`}>
@@ -108,9 +144,9 @@ const OfferSection = () => {
             Efficient, Reliable Estimates to Keep Your Projects on Track.
           </p>
           <div className="offer_buttons">
-            <button className="offer_btn offer_primary">
+            <button className="offer_btn offer_primary" onClick={toggleForm}>
               <i className="fas fa-blueprint"></i>
-              UNLOCK FREE TRIAL SUBCRIPTION- NOW!
+              UNLOCK FREE TRIAL SUBSCRIPTION - NOW!
             </button>
             <a className="offer_btn offer_secondary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qbLnMjn4KgcVjoZHNhlHnYs2QqLJ5GH6Vg35YbPfpiS3aV1tt_C58uqHZMNmjxF7LKzSuq1pG?gv=true" >
               <i className="fas fa-calendar"></i>
@@ -121,56 +157,68 @@ const OfferSection = () => {
 
         <div className="offer_actions-wrapper">
           <div className="offer_actions">
-            <div 
-              className="offer_action-item"
-              onMouseEnter={() => setActiveDetail('learn')}
-              onMouseLeave={() => setActiveDetail(null)}
-            >
-              <button className="offer_action-btn">
-                <i className="fas fa-book-open"></i>
-                LEARN MORE
+            <div className="offer_action-item">
+              <button 
+                className={`offer_action-btn ${activeDetail === 'learn' ? 'active' : ''}`}
+                onClick={() => handleActionClick('learn')}
+                data-action="learn"
+                ref={el => actionButtonsRef.current[0] = el}
+              >
+                <div className="offer_action-icon">
+                  <i className="fas fa-book-open"></i>
+                </div>
+                <span>LEARN MORE</span>
               </button>
             </div>
 
-            <div 
-              className="offer_action-item"
-              onMouseEnter={() => setActiveDetail('explore')}
-              onMouseLeave={() => setActiveDetail(null)}
-            >
-              <button className="offer_action-btn">
-                <i className="fas fa-cogs"></i>
-                EXPLORE SERVICES
+            <div className="offer_action-item">
+              <button 
+                className={`offer_action-btn ${activeDetail === 'explore' ? 'active' : ''}`}
+                onClick={() => handleActionClick('explore')}
+                data-action="explore"
+                ref={el => actionButtonsRef.current[1] = el}
+              >
+                <div className="offer_action-icon">
+                  <i className="fas fa-cogs"></i>
+                </div>
+                <span>EXPLORE SERVICES</span>
               </button>
             </div>
 
-            <div 
-              className="offer_action-item"
-              onMouseEnter={() => setActiveDetail('process')}
-              onMouseLeave={() => setActiveDetail(null)}
-            >
-              <button className="offer_action-btn">
-                <i className="fas fa-project-diagram"></i>
-                SEE PROCESS
+            <div className="offer_action-item">
+              <button 
+                className={`offer_action-btn ${activeDetail === 'process' ? 'active' : ''}`}
+                onClick={() => handleActionClick('process')}
+                data-action="process"
+                ref={el => actionButtonsRef.current[2] = el}
+              >
+                <div className="offer_action-icon">
+                  <i className="fas fa-project-diagram"></i>
+                </div>
+                <span>SEE PROCESS</span>
               </button>
             </div>
 
-            <div 
-              className="offer_action-item"
-              onMouseEnter={() => setActiveDetail('why')}
-              onMouseLeave={() => setActiveDetail(null)}
-            >
-              <button className="offer_action-btn">
-                <i className="fas fa-star"></i>
-                WHY CHOOSE US
+            <div className="offer_action-item">
+              <button 
+                className={`offer_action-btn ${activeDetail === 'why' ? 'active' : ''}`}
+                onClick={() => handleActionClick('why')}
+                data-action="why"
+                ref={el => actionButtonsRef.current[3] = el}
+              >
+                <div className="offer_action-icon">
+                  <i className="fas fa-star"></i>
+                </div>
+                <span>WHY CHOOSE US</span>
               </button>
             </div>
           </div>
 
           {/* Details Panel */}
-          <div className="offer_details-panel">
-            <div className={`offer_detail-content ${activeDetail ? 'active' : ''}`}>
+          <div className="offer_details-panel" ref={detailsPanelRef}>
+            <div className="offer_detail-content">
               {activeDetail === 'learn' && (
-                <div className="offer_detail-section">
+                <div className="offer_detail-section slide-in">
                   <h4>{actionDetails.learn.title}</h4>
                   <p>{actionDetails.learn.description}</p>
                   <ul>
@@ -183,7 +231,7 @@ const OfferSection = () => {
               )}
               
               {activeDetail === 'explore' && (
-                <div className="offer_detail-section">
+                <div className="offer_detail-section slide-in">
                   <h4>{actionDetails.explore.title}</h4>
                   <p>{actionDetails.explore.description}</p>
                   <div className="offer_services-grid">
@@ -199,7 +247,7 @@ const OfferSection = () => {
               )}
               
               {activeDetail === 'process' && (
-                <div className="offer_detail-section">
+                <div className="offer_detail-section slide-in">
                   <h4>{actionDetails.process.title}</h4>
                   <p>{actionDetails.process.description}</p>
                   <div className="offer_process-steps">
@@ -223,7 +271,7 @@ const OfferSection = () => {
               )}
               
               {activeDetail === 'why' && (
-                <div className="offer_detail-section">
+                <div className="offer_detail-section slide-in">
                   <h4>{actionDetails.why.title}</h4>
                   <p>{actionDetails.why.description}</p>
                   <div className="offer_benefits">
@@ -240,18 +288,25 @@ const OfferSection = () => {
               
               {!activeDetail && (
                 <div className="offer_detail-placeholder">
-                  <i className="fas fa-hand-pointer"></i>
+                  <div className="offer_placeholder-icon">
+                    <i className="fas fa-hand-pointer"></i>
+                  </div>
                   <h4>Explore Our Features</h4>
-                  <p>Hover over any button to learn more about our services</p>
+                  <p>Click on any button to learn more about our services</p>
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Free Trial Form (appears when Learn More is active) */}
-        <div className={`offer_free-trial-form ${activeDetail === 'learn' ? 'active' : ''}`}>
-          <h3>Start Your Free Estimation</h3>
+        {/* Free Trial Form */}
+        <div className={`offer_free-trial-form ${isFormVisible ? 'active' : ''}`}>
+          <div className="offer_form-header">
+            <h3>Start Your Free Estimation</h3>
+            <button className="offer_form-close" onClick={toggleForm}>
+              <i className="fas fa-times"></i>
+            </button>
+          </div>
           <form className="offer_form">
             <div className="offer_form-group">
               <input type="text" placeholder="Your Name" />

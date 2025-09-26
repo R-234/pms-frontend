@@ -10,7 +10,10 @@ import {
   faBolt, 
   faDoorOpen, 
   faTools,
-  faArrowRight
+  faArrowRight,
+  faRuler,
+  faCalculator,
+  faClipboardCheck
 } from '@fortawesome/free-solid-svg-icons';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -32,6 +35,7 @@ export default function Services() {
       icon: faHammer,
       description: 'We provide a precise count of every piece of lumber needed, ensuring that your project is supplied with exactly the right amount.',
       link: '/services/lumber-estimation',
+      gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)',
     },
     {
       id: 'flooring-est',
@@ -39,6 +43,7 @@ export default function Services() {
       icon: faHome,
       description: 'We offer precise material takeoff services for a variety of flooring types, ensuring seamless installation.',
       link: '/services/flooring-estimation',
+      gradient: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)',
     },
     {
       id: 'painting-est',
@@ -46,6 +51,7 @@ export default function Services() {
       icon: faPaintRoller,
       description: 'Our painting takeoff services provide an exact calculation of all materials required for every surface.',
       link: '/services/painting-estimation',
+      gradient: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
     },
     {
       id: 'siding-est',
@@ -53,6 +59,7 @@ export default function Services() {
       icon: faTrowel,
       description: 'We meticulously analyze project blueprints to offer a comprehensive breakdown of siding materials required.',
       link: '/services/siding-estimation',
+      gradient: 'linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)',
     },
     {
       id: 'roofing-est',
@@ -60,6 +67,7 @@ export default function Services() {
       icon: faBuilding,
       description: 'Our roofing takeoff services provide a thorough breakdown of all materials required for your project.',
       link: '/services/roofing-estimation',
+      gradient: 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)',
     },
     {
       id: 'mep-est',
@@ -67,6 +75,7 @@ export default function Services() {
       icon: faTools,
       description: 'Our MEP estimation services include a detailed breakdown for mechanical, electrical, and plumbing components.',
       link: '/services/mep-estimation',
+      gradient: 'linear-gradient(135deg, #a6c0fe 0%, #f68084 100%)',
     },
     {
       id: 'electrical-est',
@@ -74,6 +83,7 @@ export default function Services() {
       icon: faBolt,
       description: "We ensure your electrical projects are powered up with accuracy, efficiency, and precision.",
       link: '/services/electrical-estimation',
+      gradient: 'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)',
     },
     {
       id: 'hardware-est',
@@ -81,38 +91,34 @@ export default function Services() {
       icon: faDoorOpen,
       description: 'We turn the complexity of openings and hardware estimation into a masterpiece of precision!',
       link: '/services/openings-&-hardware',
+      gradient: 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)',
     }
   ];
 
   return (
     <div className="services_container">
-      {/* Advanced animated background elements */}
+      {/* Enhanced animated background elements */}
       <div className="services_animated-bg">
         <div className="services_bg-circle services_bg-circle-1"></div>
         <div className="services_bg-circle services_bg-circle-2"></div>
         <div className="services_bg-circle services_bg-circle-3"></div>
         <div className="services_bg-circle services_bg-circle-4"></div>
         
-        {/* Moving lines */}
-        <div className="services_bg-line services_bg-line-1"></div>
-        <div className="services_bg-line services_bg-line-2"></div>
-        <div className="services_bg-line services_bg-line-3"></div>
-        <div className="services_bg-line services_bg-line-4"></div>
+        {/* Floating shapes */}
+        <div className="services_bg-shape services_bg-shape-1"></div>
+        <div className="services_bg-shape services_bg-shape-2"></div>
+        <div className="services_bg-shape services_bg-shape-3"></div>
         
-        {/* Dotted patterns */}
-        <div className="services_bg-dots services_bg-dots-1"></div>
-        <div className="services_bg-dots services_bg-dots-2"></div>
-        
-        {/* Estimation elements */}
-        <div className="services_bg-element services_bg-element-1">ESTIMATION</div>
-        <div className="services_bg-element services_bg-element-2">TAKEOFF</div>
-        <div className="services_bg-element services_bg-element-3">MEASURE</div>
-        <div className="services_bg-element services_bg-element-4">CALCULATE</div>
-        <div className="services_bg-element services_bg-element-5">QUANTITY</div>
-        <div className="services_bg-element services_bg-element-6">BLUEPRINT</div>
-        
-        {/* Grid pattern */}
-        <div className="services_bg-grid"></div>
+        {/* Estimation icons */}
+        <div className="services_bg-icon services_bg-icon-1">
+          <FontAwesomeIcon icon={faRuler} />
+        </div>
+        <div className="services_bg-icon services_bg-icon-2">
+          <FontAwesomeIcon icon={faCalculator} />
+        </div>
+        <div className="services_bg-icon services_bg-icon-3">
+          <FontAwesomeIcon icon={faClipboardCheck} />
+        </div>
         
         {/* Pulse elements */}
         <div className="services_bg-pulse services_bg-pulse-1"></div>
@@ -145,7 +151,7 @@ export default function Services() {
               id={service.id}
             >
               <div className="services_card-content">
-                <div className="services_icon-container">
+                <div className="services_icon-container" style={{background: service.gradient}}>
                   <FontAwesomeIcon className="services_item-icon" icon={service.icon} />
                 </div>
                 <h3 className="services_title">{service.title}</h3>
@@ -154,6 +160,7 @@ export default function Services() {
                   Read More <FontAwesomeIcon icon={faArrowRight} />
                 </Link>
               </div>
+              <div className="services_card-hover" style={{background: service.gradient}}></div>
             </div>
           );
         })}

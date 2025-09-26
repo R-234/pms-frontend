@@ -77,7 +77,7 @@ const SwiftBoardFeatures = () => {
 
   return (
     <div className="swift_features">
-      {/* Animated background elements */}
+      {/* Light theme animated background elements */}
       <div className="swift_animated-bg">
         <div className="swift_bg-circle swift_bg-circle-1"></div>
         <div className="swift_bg-circle swift_bg-circle-2"></div>
@@ -102,17 +102,17 @@ const SwiftBoardFeatures = () => {
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="swift_feature-card">
-              <div className="swift_feature-icon-container" style={{ background: `linear-gradient(135deg, ${feature.color}20, ${feature.color}40)` }}>
+              <div className="swift_feature-icon-container" style={{ background: `linear-gradient(135deg, ${feature.color}15, ${feature.color}25)` }}>
                 <FontAwesomeIcon 
                   className="swift_feature-icon" 
                   icon={feature.icon} 
                   style={{ color: feature.color }} 
                 />
-                <div className="swift_icon-pulse" style={{ backgroundColor: `${feature.color}30` }}></div>
+                <div className="swift_icon-pulse" style={{ backgroundColor: `${feature.color}20` }}></div>
               </div>
               <h3 className="swift_feature-title">{feature.title}</h3>
               <p className="swift_feature-desc">{feature.description}</p>
-              <div className="swift_feature-hover-effect" style={{ background: `linear-gradient(135deg, ${feature.color}40, transparent)` }}></div>
+              <div className="swift_feature-hover-effect" style={{ background: `linear-gradient(135deg, ${feature.color}15, transparent)` }}></div>
             </div>
           </div>
         ))}

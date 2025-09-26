@@ -1,7 +1,7 @@
-/* Fixed Offer Section Styles */
+/* Advanced Offer Section with Light Theme */
 .offer_container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -18,8 +18,8 @@
   width: 100%;
   height: 100%;
   background: 
-    radial-gradient(circle at 10% 20%, rgba(239, 30, 30, 0.15) 0%, transparent 20%),
-    radial-gradient(circle at 90% 70%, rgba(30, 90, 239, 0.15) 0%, transparent 20%);
+    radial-gradient(circle at 10% 20%, rgba(239, 30, 30, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 70%, rgba(30, 90, 239, 0.05) 0%, transparent 20%);
   z-index: 0;
 }
 
@@ -32,55 +32,58 @@
   z-index: 1;
 }
 
-.offer_bg-circle {
+.offer_bg-shape {
   position: absolute;
-  border-radius: 50%;
   background: linear-gradient(45deg, #ef1e1e, #1e5aef);
-  opacity: 0.1;
+  opacity: 0.05;
   animation: offer_float 15s infinite ease-in-out;
 }
 
-.offer_bg-circle-1 {
+.offer_bg-shape-1 {
   width: 300px;
   height: 300px;
   top: -150px;
   left: -150px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
   animation-delay: 0s;
 }
 
-.offer_bg-circle-2 {
+.offer_bg-shape-2 {
   width: 200px;
   height: 200px;
   bottom: 50px;
   right: 100px;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
   animation-delay: 2s;
 }
 
-.offer_bg-circle-3 {
+.offer_bg-shape-3 {
   width: 150px;
   height: 150px;
   top: 100px;
   right: 200px;
+  border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
   animation-delay: 4s;
 }
 
-.offer_bg-circle-4 {
+.offer_bg-shape-4 {
   width: 250px;
   height: 250px;
   bottom: -100px;
   left: 200px;
+  border-radius: 70% 30% 50% 50% / 30% 70% 30% 70%;
   animation-delay: 6s;
 }
 
 @keyframes offer_float {
   0%, 100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0) rotate(0deg) scale(1);
   }
   33% {
-    transform: translateY(-20px) rotate(120deg);
+    transform: translateY(-20px) rotate(120deg) scale(1.1);
   }
   66% {
-    transform: translateY(20px) rotate(240deg);
+    transform: translateY(20px) rotate(240deg) scale(0.9);
   }
 }
 
@@ -109,11 +112,11 @@
   font-weight: 800;
   margin-bottom: 1.5rem;
   line-height: 1.2;
+  color: #1a202c;
 }
 
 .offer_title-line {
   display: block;
-  color: #fff;
 }
 
 .offer_accent {
@@ -124,7 +127,7 @@
 }
 
 .offer_subtitle {
-  color: rgba(255, 255, 255, 0.7);
+  color: #4a5568;
   font-size: 1.2rem;
   max-width: 600px;
   margin: 0 auto 3rem;
@@ -152,6 +155,7 @@
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .offer_btn::before {
@@ -161,7 +165,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transition: all 0.6s ease;
 }
 
@@ -172,24 +176,24 @@
 .offer_primary {
   background: linear-gradient(90deg, #ef1e1e, #1e5aef);
   color: white;
-  box-shadow: 0 10px 20px rgba(239, 30, 30, 0.3);
 }
 
 .offer_primary:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(239, 30, 30, 0.4);
+  box-shadow: 0 10px 25px rgba(239, 30, 30, 0.3);
 }
 
 .offer_secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  background: white;
+  color: #1e5aef;
+  border: 2px solid #1e5aef;
 }
 
 .offer_secondary:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.15);
+  background: #1e5aef;
+  color: white;
+  box-shadow: 0 10px 25px rgba(30, 90, 239, 0.3);
 }
 
 .offer_actions-wrapper {
@@ -211,21 +215,24 @@
 }
 
 .offer_action-btn {
-  padding: 0.8rem 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50px;
-  color: white;
-  font-weight: 500;
+  padding: 1.2rem 2rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  color: #4a5568;
+  font-weight: 600;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
   cursor: pointer;
   transition: all 0.3s ease;
   opacity: 0;
   transform: translateY(20px);
   position: relative;
   z-index: 2;
+  width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .offer_action-btn.animate {
@@ -235,47 +242,107 @@
 
 .offer_action-btn:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  border-color: #1e5aef;
+  box-shadow: 0 10px 20px rgba(30, 90, 239, 0.15);
+}
+
+.offer_action-btn.active {
+  background: linear-gradient(135deg, #1e5aef, #4f7df9);
+  color: white;
+  border-color: #1e5aef;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(30, 90, 239, 0.2);
+}
+
+.offer_action-btn.pulse {
+  animation: pulse 0.6s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.offer_action-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.offer_action-btn:hover .offer_action-icon,
+.offer_action-btn.active .offer_action-icon {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotateY(180deg);
 }
 
 .offer_details-panel {
   min-height: 300px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
+  background: white;
   border-radius: 20px;
   padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer_details-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(30, 90, 239, 0.03), transparent);
+  transition: left 0.5s ease;
+}
+
+.offer_details-panel.active::before {
+  left: 100%;
 }
 
 .offer_detail-content {
-  opacity: 0;
-  height: 0;
-  overflow: hidden;
-  transition: all 0.4s ease;
+  height: 100%;
 }
 
-.offer_detail-content.active {
-  opacity: 1;
-  height: auto;
+.offer_detail-section {
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .offer_detail-section h4 {
-  color: #fff;
+  color: #1a202c;
   font-size: 1.5rem;
   margin-bottom: 1rem;
   font-weight: 700;
 }
 
 .offer_detail-section p {
-  color: rgba(255, 255, 255, 0.8);
+  color: #4a5568;
   margin-bottom: 1.5rem;
   line-height: 1.6;
 }
 
 .offer_detail-section ul {
-  color: rgba(255, 255, 255, 0.8);
+  color: #4a5568;
   margin-bottom: 1.5rem;
   padding-left: 1.5rem;
 }
@@ -296,7 +363,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a5568;
 }
 
 .offer_service-item i {
@@ -331,7 +398,7 @@
 }
 
 .offer_step-text {
-  color: rgba(255, 255, 255, 0.8);
+  color: #4a5568;
   line-height: 1.4;
 }
 
@@ -341,15 +408,16 @@
   gap: 0.5rem;
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background: rgba(30, 90, 239, 0.1);
+  background: rgba(30, 90, 239, 0.05);
   border-radius: 10px;
+  border-left: 4px solid #1e5aef;
 }
 
 .offer_process-stage {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a5568;
 }
 
 .offer_process-stage i {
@@ -368,7 +436,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a5568;
 }
 
 .offer_benefit i {
@@ -394,28 +462,33 @@
 .offer_detail-placeholder {
   text-align: center;
   padding: 3rem 1rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #a0aec0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.offer_detail-placeholder i {
+.offer_placeholder-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
-  display: block;
+  color: #e2e8f0;
 }
 
 .offer_detail-placeholder h4 {
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a5568;
   margin-bottom: 0.5rem;
 }
 
 .offer_free-trial-form {
   max-width: 500px;
   margin: 2rem auto 0;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: white;
   border-radius: 20px;
-  padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   opacity: 0;
   height: 0;
   overflow: hidden;
@@ -426,13 +499,33 @@
   opacity: 1;
   height: auto;
   margin-top: 3rem;
+  padding: 2rem;
 }
 
-.offer_free-trial-form h3 {
-  color: white;
-  text-align: center;
+.offer_form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 1.5rem;
+}
+
+.offer_form-header h3 {
+  color: #1a202c;
+  margin: 0;
   font-size: 1.5rem;
+}
+
+.offer_form-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #a0aec0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.offer_form-close:hover {
+  color: #ef1e1e;
 }
 
 .offer_form {
@@ -449,20 +542,28 @@
 .offer_form-group select {
   width: 100%;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
-  color: white;
+  color: #4a5568;
   font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.offer_form-group input:focus,
+.offer_form-group select:focus {
+  outline: none;
+  border-color: #1e5aef;
+  box-shadow: 0 0 0 3px rgba(30, 90, 239, 0.1);
 }
 
 .offer_form-group input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: #a0aec0;
 }
 
 .offer_form-group select {
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 1em;
@@ -520,7 +621,10 @@
   
   .offer_action-btn {
     width: 100%;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    max-width: 300px;
   }
 }
 
@@ -534,6 +638,10 @@
   }
   
   .offer_details-panel {
+    padding: 1.5rem;
+  }
+  
+  .offer_free-trial-form.active {
     padding: 1.5rem;
   }
 }
