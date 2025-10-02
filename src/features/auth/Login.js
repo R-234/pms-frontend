@@ -38,7 +38,7 @@ const Login = () => {
       setLoading(true); // Show spinner while request is processing
       try {
           const response = await axios.post(
-              "https://api.suryagroup.us/login",
+              "https://api.suryagroup.us/v1/user/login",
               { email, password },
               { withCredentials: true } // Allows cookies to be sent
           );
@@ -122,7 +122,7 @@ const Login = () => {
 
 
       try{        
-        const resetResponse = await axios.post("https://api.suryagroup.us/resetPassword", { email:resetEmail, newPassword });
+        const resetResponse = await axios.post("https://api.suryagroup.us/v1/user/reset-password", { email:resetEmail, newPassword });
         if (resetResponse.data.success) {
           showAlert({ type: resetResponse.data.type , message : resetResponse.data.message});
           setOtpSent(false)
@@ -156,7 +156,7 @@ const handleLoginWithOtp = async(e) => {
 
 
       try{  
-        const loginResponse = await axios.post("https://api.suryagroup.us/login-with-otp", { email:loginEmail, otpToken: verifyResponse.data.otpToken }, { withCredentials: true });
+        const loginResponse = await axios.post("https://api.suryagroup.us/v1/user/login-with-otp", { email:loginEmail, otpToken: verifyResponse.data.otpToken }, { withCredentials: true });
 
         if (loginResponse.data.token) {
             showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
