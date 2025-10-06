@@ -15,6 +15,6 @@ export const suryaGroupApi = {
   loginByOtp: (data) => apiMainPage.post("/user/login-with-otp", data),
   
   getResetOtp: (data) => apiMainPage.post("/user/get-reset-otp", data),
-  verifyResetOtp: (data) => apiMainPage.post("/user/verify-otp", data),
+  verifyResetOtp: (data) => apiMainPage.post("/user/verify-reset-otp", data),
   passwordReset: (data) => apiMainPage.post("/reset-password", data),
 };
