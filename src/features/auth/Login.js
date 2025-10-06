@@ -3,21 +3,20 @@
 // src/components/Login.js
 import React, { useState, useEffect } from 'react';
 import {useAlert} from '../../context/AlertContext'
+import { suryaGroupApi } from "../api/suryaGroupApi";
 import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
 import axios from 'axios';
 import textLogo from '../../../src/assets/images/logo_sg.jpg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {faUser, faSpinner, faXmark, faLockOpen, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
+import { faXmark, faArrowRightLong} from '@fortawesome/free-solid-svg-icons';
 
 
 import loginimg from "../../assets/images/loginimg.png"
-
 import "../../styles/Login.css"
-import LoadingSpinner from '../../components/LoadingSpinner';
+
 const Login = () => {
   const { showAlert } = useAlert();
-
   const [email, setEmail] = useState('');
   const [resetEmail, setResetEmail] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
@@ -27,21 +26,18 @@ const Login = () => {
   const [resetPass,setResetPass] = useState(false);
   const [withOtpLogin,setWithOtpLogin] = useState(false);
   const [otp, setOtp] = useState("");
-  const [isOtpSent, setOtpSent] = useState(false);
+  const [isOtpSent, setIsOtpSent] = useState(false);
   const [otpbtnvalue, setOtpbtnvalue] = useState('Send Code');
 
-
     
-    const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
       e.preventDefault();
       
       setLoading(true); // Show spinner while request is processing
       try {
-          const response = await axios.post(
-              "https://api.suryagroup.us/v1/user/login",
-              { email, password },
-              { withCredentials: true } // Allows cookies to be sent
-          );
+          const payload = { email, password }
+          const response = await suryaGroupApi.login(payload)
+      
 
           if (response.data.token) {
             showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
@@ -64,9 +60,7 @@ const Login = () => {
             showAlert({ type: 'error', message : "Login error: We are fixing server problem please login again an hour"});            
           }
       }finally {
-        setLoading(false); // Hide the spinner once done
-        // setEmail(''); 
-        // setPassword('');
+        setLoading(false); 
     }
   };
 
@@ -74,58 +68,61 @@ const Login = () => {
     e.preventDefault();
     try{
       setOtpbtnvalue('Sending...')
-
-      const response = await axios.post("https://api.suryagroup.us/sendResetOtp",  { email: resetEmail });
-      if (response.data.success) {        
-        setOtpSent(true);   
+      const payload = { email: resetEmail }
+      const response = await suryaGroupApi.getResetOtp(payload)
+      if (response.data.status) {        
+        setIsOtpSent(true); 
+        setOtpbtnvalue('Send Code')   
+        showAlert({ type: response.data.type, message: response.data.message });
         }
     }catch(error){
       if(error.response){
         showAlert({ type: error.response.data.type, message: error.response.data.message });
-        
       }else{
         alert("Error sending OTP:", error);
         showAlert({ type: 'error', message: 'Error sending OTP' });
       }
       setOtpbtnvalue('Send Code')
-      
+    }
   }
 
-}
+
   const reqLoginOtp = async(e) => {
     e.preventDefault();
     try{
       setOtpbtnvalue('Sending...')
-
-      const response = await axios.post("https://api.suryagroup.us/loginOtp",  { email_login: loginEmail });
-      if (response.data.success) {        
-        setOtpSent(true);   
-        }
+      const payload = { email_login: loginEmail }
+      const response = await suryaGroupApi.getOtp(payload);//api for otp
+      if (response.data.status) {   
+        showAlert({ type: response.data.type, message: response.data.message });
+        setIsOtpSent(true); 
+        setOtpbtnvalue('Send Code') 
+      }
+      
     }catch(error){
       if(error.response){
         showAlert({ type: error.response.data.type, message: error.response.data.message });
-        
       }else{
         alert("Error sending OTP:", error);
         showAlert({ type: 'error', message: 'Error sending OTP' });
       }
       setOtpbtnvalue('Send Code')
-      
+    }
   }
 
-}
+
   const handleResetPassword = async(e) => {
   e.preventDefault();
   try {
-    const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-otp", { email:resetEmail, otp });
-    if (verifyResponse.data.success) {
-
-
+    const payload = { email:resetEmail, otp }
+    const verifyResponse  = await suryaGroupApi.verifyResetOtp(payload)
+    if (verifyResponse.data.status) {
       try{        
-        const resetResponse = await axios.post("https://api.suryagroup.us/v1/user/reset-password", { email:resetEmail, newPassword });
-        if (resetResponse.data.success) {
+        const payload = { email:resetEmail, newPassword }
+        const resetResponse = await suryaGroupApi.passwordReset(payload)
+        if (resetResponse.data.status) {
           showAlert({ type: resetResponse.data.type , message : resetResponse.data.message});
-          setOtpSent(false)
+          setIsOtpSent(false)
           setNewPassword('')
           setOtp('')
           toggleUnblur()
@@ -133,9 +130,7 @@ const Login = () => {
       } catch{
         showAlert({ type: 'error', message: 'server not responsed' });
       }   
-     
-
-      
+           
     } 
   } catch (error) {
     if(error.response){
@@ -143,45 +138,46 @@ const Login = () => {
     }else{
       showAlert({ type: 'error' , message: 'Error verifying OTP' });
     }
-
-  
-}}
-const handleLoginWithOtp = async(e) => {
-  e.preventDefault();
-  setLoading(true);
-  try {
-    const verifyResponse  = await axios.post("https://api.suryagroup.us/verify-login-otp", { email:loginEmail, otp });
-    console.log(verifyResponse)
-    if (verifyResponse.data.success) {
+    }
+  }
 
 
-      try{  
-        const loginResponse = await axios.post("https://api.suryagroup.us/v1/user/login-with-otp", { email:loginEmail, otpToken: verifyResponse.data.otpToken }, { withCredentials: true });
+  const handleLoginWithOtp = async(e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const payload =  { email:loginEmail, otp }
+      const response  = await suryaGroupApi.veirfyLoginOtp(payload)
+      if (response.data.status) {
 
-        if (loginResponse.data.token) {
-            showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
-            localStorage.setItem("authToken", loginResponse.data.token); // Store token manually
-          }
-  
-          window.location.href = loginResponse.data.redirectURL;
-       
-      } catch{
-        showAlert({success: true, type: 'error', message: 'server not responsed' });
-      }   
-     
 
+        try{  
+          const login_payload = { email:loginEmail, otpToken: response.data.otpToken }
+          const loginResponse = await suryaGroupApi.loginByOtp(login_payload)
+          if (loginResponse.data.token) {
+              showAlert({ type: 'success', message: "Login Successfully! Redirecting to swiftboard" });
+              localStorage.setItem("authToken", loginResponse.data.token); // Store token manually
+            }
+    
+            window.location.href = loginResponse.data.redirectURL;
+        
+        } catch{
+          showAlert({success: true, type: 'error', message: 'server not responsed' });
+        }   
       
-    } 
-  } catch (error) {
-    if(error.response){
-      showAlert({ type: error.response.data.type , message: error.response.data.message });
-    }else{
-      showAlert({ type: 'error' , message: 'Error verifying OTP' });
-    }  
-}finally{
-  setLoading(false);
-}
-}
+
+        
+      } 
+    } catch (error) {
+      if(error.response){
+        showAlert({ type: error.response.data.type , message: error.response.data.message });
+      }else{
+        showAlert({ type: 'error' , message: 'Error verifying OTP' });
+      }  
+  }finally{
+    setLoading(false);
+  }
+  }
 
 
 
@@ -205,6 +201,10 @@ const handleLoginWithOtp = async(e) => {
 
   const toggleUnblur = () => {
 
+    if(isOtpSent){
+      setIsOtpSent(false);
+      return;
+    }
     if(withOtpLogin){
       setWithOtpLogin(false);
       return;
@@ -213,7 +213,6 @@ const handleLoginWithOtp = async(e) => {
       setResetPass(false);
       return;
     }
-
     setOtpbtnvalue('Send Code')
     setResetEmail('')
     const blurItem = document.querySelector('.login-menu')
@@ -222,7 +221,7 @@ const handleLoginWithOtp = async(e) => {
     loginItem.classList.remove('showing')
     setTimeout(()=> {
       setResetPass(false)
-      setOtpSent(false)
+      setIsOtpSent(false)
     }, 500)
 
   }
@@ -230,17 +229,12 @@ const handleLoginWithOtp = async(e) => {
 
     
   return (
-
       <section>
-
         <div>
-
-
           <div className='login-popup'>              
             <div>
                 <FontAwesomeIcon className='snap' onClick={toggleUnblur} icon={faXmark} />
             </div>
-          
             <div className='login-item'>
               <div  className='login-vactorimg'>
                 <img src={loginimg} width="250px" alt="" />
@@ -424,15 +418,9 @@ const handleLoginWithOtp = async(e) => {
                         </form>
                       </div>
                     )}
-
-
-           
                   </>
                 )}
             </div>
-
-
-
           </div>
                 
 
@@ -450,18 +438,11 @@ const handleLoginWithOtp = async(e) => {
               </div>
             </div>
             <div id='loginpage-video' className='login-content'>
-              {/* <video className="responsive-video" autoPlay muted loop > 
-                <source src={video} type="video/mp4"/>
-              </video> */}
               <ReactPlayer className="responsive-video" url="https://youtu.be/sYZktYkx68c?si=Fy1Zj-i3Qnb30w1Z" autoPlay  loop />
             </div>
-
-
-
           </div>
         </div>
       </section>
-   
   );
 };
 
