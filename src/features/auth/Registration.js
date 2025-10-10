@@ -165,14 +165,14 @@ const RegistrationForm = () => {
   
   try {
     setIsCreatingAccount(true)
-    const otpResponse = await axios.post("https://api.suryagroup.us/verify-otp", {
+    const otpResponse = await axios.post("https://api.suryagroup.us/v1/user/get-login-token", {
         email: userRegistrationData.email,
         otp,
     },
     { headers: { "Content-Type": "application/json" } } 
   );
 
-    if (!otpResponse.data.success) {
+    if (!otpResponse.data.status) {
         alert(otpResponse.data.message || "OTP verification failed. Please try again.");
         return;
     }
