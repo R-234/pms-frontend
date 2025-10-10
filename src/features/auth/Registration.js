@@ -55,9 +55,9 @@ const RegistrationForm = () => {
     setIsDisabled(true);
   
     try {
-      const response = await axios.post("https://api.suryagroup.us/sendOtp", { email: formData.email }, { headers: { "Content-Type": "application/json" } } );
+      const response = await axios.post("https://api.suryagroup.us/v1/user/send-registration-otp", { email: formData.email }, { headers: { "Content-Type": "application/json" } } );
   
-      if (response.data.success) {
+      if (response.data.status) {
         setOtpSent(true);
         setOtpSentbtn("Get OTP");
         alert("OTP sent to your email!");

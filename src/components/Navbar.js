@@ -27,9 +27,9 @@ const Navbar = () => {
     const authenticate = async () => {
         try {
         // Make request to backend to check authentication status
-        const response = await axios.get("https://api.suryagroup.us/protected", { withCredentials: true });
+        const response = await axios.get("https://api.suryagroup.us/v1/user/protected", { withCredentials: true });
         
-        if (response.data.success) {
+        if (response.data.status) {
             setShowGoToSwiftboard(true); // Show the anchor if authenticated
         } else {
             setShowGoToSwiftboard(false); // Hide the anchor if not authenticated
