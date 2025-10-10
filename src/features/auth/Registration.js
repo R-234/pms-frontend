@@ -178,7 +178,7 @@ const RegistrationForm = () => {
     }
 
     try {
-        await axios.post("https://api.suryagroup.us/register", userRegistrationData,  { headers: { "Content-Type": "application/json" } } );
+        await axios.post("https://api.suryagroup.us/v1/user/register", userRegistrationData,  { headers: { "Content-Type": "application/json" } } );
         alert("Registration successful! Check username and password on your registered email.");
         window.location.reload();
     } catch (error) {
