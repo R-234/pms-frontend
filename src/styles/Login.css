@@ -12,7 +12,13 @@
     to { transform: rotate(360deg); }
 }
 
-   
+.Login_btn{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:  center;
+    gap: 4px;
+}   
    
 .animation-btn{
     border: none;

@@ -1,4 +1,6 @@
 import { useState, useEffect   } from "react";
+import { useAlert } from '../../context/AlertContext'
+
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faAnglesLeft, faAnglesRight, faSpinner} from '@fortawesome/free-solid-svg-icons';
@@ -8,6 +10,7 @@ import "./../swiftboard/styles/RegistrationForm.css";
 import { Link } from "react-router-dom";
 
 const RegistrationForm = () => {
+  const { showAlert } = useAlert();
   const [step, setStep] = useState(1);
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);  
@@ -39,7 +42,7 @@ const RegistrationForm = () => {
   const handleSendOtp = async () => {
     
     if (!formData.email) {
-      alert("Please enter an email address first.");
+      showAlert({ type: 'warning', message: "Please enter an email address first." });
       return;
     }
   
@@ -47,7 +50,7 @@ const RegistrationForm = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   
     if (!emailRegex.test(formData.email)) {
-      alert("Please enter a valid email address.");
+      showAlert({ type: 'warning', message: "Please enter a valid email address." });
       return;
     }
   
@@ -60,7 +63,8 @@ const RegistrationForm = () => {
       if (response.data.status) {
         setOtpSent(true);
         setOtpSentbtn("Get OTP");
-        alert("OTP sent to your email!");
+        showAlert({ type: response.data.type, message: response.data.message });
+
   
         // Start 30-second countdown only after a successful OTP send
         setCountdown(30);
@@ -76,13 +80,11 @@ const RegistrationForm = () => {
           });
         }, 1000);
       } else {
-        throw new Error("Failed to send OTP"); // Handle unexpected response format
+        showAlert({ type: response.data.type, message: response.data.message });
       }
     } catch (error) {
-      console.error("Error sending OTP:", error);
-      alert("Error sending OTP. Please try again.");
+      showAlert({ type: 'error', message: error });
       
-      // Re-enable the button immediately so the user can retry
       setOtpSentbtn("Get OTP");
       setIsDisabled(false);
     }
@@ -123,7 +125,7 @@ const RegistrationForm = () => {
         requiredFieldsStep1.push(formData.tradeOfWork);
       }
       if (requiredFieldsStep1.some((field) => field === "")) {
-        alert("Please fill all the required fields in Business Details.");
+        showAlert({ type: 'error', message: "Please fill all the required fields in Business Details." });
         return;
       }
     }
@@ -149,12 +151,12 @@ const RegistrationForm = () => {
     const emptyFields = requiredFields.filter((field) => !formData[field]);
   
     if (emptyFields.length > 0) {
-      alert("Please fill all the required fields in Personal Information.");
+      showAlert({ type: 'error', message: "Please fill all the required fields in Personal Information." });
       return;
     }
 
     if (formData.phone && String(formData.phone).length < 6 && String(formData.phone).length >= 1) {
-      alert('Enter valid phone no');
+      showAlert({ type: 'error', message: 'Enter valid phone no'});
       return;
     }    
     
@@ -458,7 +460,22 @@ const RegistrationForm = () => {
                         value={formData.email}
                         onChange={handleChange}
                       />
-                      <button class="cmn-btn cmn-btn-light-fill auth-btn" type="button" onClick={handleSendOtp} disabled={isDisabled}>{isDisabled && countdown > 0 ? `Resend OTP in ${countdown}s` : otpSentbtn}</button>
+                      <button
+                        className="cmn-btn cmn-btn-light-fill auth-btn"
+                        type="button"
+                        onClick={handleSendOtp}
+                        disabled={isDisabled || countdown > 0} // 👈 disables both while sending & during countdown
+                        style={{
+                          opacity: isDisabled || countdown > 0 ? 0.6 : 1,
+                          cursor: isDisabled || countdown > 0 ? 'not-allowed' : 'pointer'
+                        }}
+                        >
+                        {isDisabled && countdown > 0
+                          ? `Resend OTP in ${countdown}s`
+                          : 'Resend OTP'}
+                        </button>
+
+                      {/* <button className="cmn-btn cmn-btn-light-fill auth-btn" type="button" onClick={handleSendOtp} disabled={isDisabled}>{isDisabled && countdown > 0 ? `Resend OTP in ${countdown}s` : otpSentbtn}</button> */}
                     </div>
 
                     {otpSent && (
