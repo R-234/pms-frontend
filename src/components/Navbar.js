@@ -149,7 +149,7 @@ const isMobile = window.innerWidth < 678; // Or use state + useEffect
                         <li><Link className={`nav-link link-btn ${getActiveClass('/about')}`} to="/about"> <FontAwesomeIcon className='nav-icon-phone' icon={faUserGroup}  />About</Link></li>
                         <li  id='drop-access'><div className='link-btn service-menu' >Services <FontAwesomeIcon icon={faAngleDown} /> </div>
                             <div id='visiblity' className='dropdown-bar nav-link'><ul>
-                                <li className='dropdown-btn'><Link className={`link-btn nav-subheading ${getActiveClass('/general-contractor')} `} to="/general-contractor"> <FontAwesomeIcon className='nav-icon-phone' icon={faGears} />General Contractor</Link></li>
+                                {/* <li className='dropdown-btn'><Link className={`link-btn nav-subheading ${getActiveClass('/general-contractor')} `} to="/general-contractor"> <FontAwesomeIcon className='nav-icon-phone' icon={faGears} />General Contractor</Link></li> */}
                                 <li id='drop-access-inner' className='dropdown-btn'><Link className='link-btn ' onClick={show_hide_navbar} to="#"> <FontAwesomeIcon className='nav-icon-phone' icon={faGears} /> Sub-Contractor <FontAwesomeIcon icon={faAngleDown} /> </Link>
                                     <div className='dropdown-inner' id='dropdown-inner-item' >
                                         <div >

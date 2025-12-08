@@ -3,7 +3,7 @@ import { useAlert } from '../../context/AlertContext'
 import { suryaGroupApi } from "../api/suryaGroupApi";
 import { Link } from 'react-router-dom'; // if using react-router
 import ReactPlayer from 'react-player';
-import Loader from '../components/Loader.js';
+import Loader from '../components/loader.js';
 import textLogo from '../../../src/assets/images/logo_sg.jpg'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark, faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
