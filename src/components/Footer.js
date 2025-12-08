@@ -27,7 +27,7 @@ export default function Footer() {
               {/* <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faYoutube} beatFade size='2x'/></a> */}
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faFacebook} beatFade size='2x' /></a>
               {/* <a href='https://www.instagram.com/suryagroup.tech/' target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faInstagram} beatFade size='2x'/></a> */}
-              <a href="https://www.linkedin.com/company/suryagroupestimation" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon  icon={faLinkedin} beatFade size='2x' />  </a>
+              <a href="https://www.linkedin.com/company/suryagroupestimation" target="_blank" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon  icon={faLinkedin} beatFade size='2x' />  </a>
 
 
 
