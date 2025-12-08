@@ -121,7 +121,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="item">
+          {/* <div className="item">
             <img
               style={{
                 backgroundColor: "#f0f0f0", // jab tak image load nahi hoti
@@ -152,9 +152,9 @@ export default function Home() {
                 </a>
               </div>
             </div>
-          </div>
+          </div> */}
 
-          <div className="item">
+          {/* <div className="item">
             <img
               style={{
                 backgroundColor: "#f0f0f0", // jab tak image load nahi hoti
@@ -182,7 +182,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-          </div>
+          </div> */}
 
           <div className="item">
             <img
