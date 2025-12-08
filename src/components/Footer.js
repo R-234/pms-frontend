@@ -2,8 +2,8 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInstagram } from '@fortawesome/free-brands-svg-icons';
-import { faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
+// import { faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { faFacebook } from '@fortawesome/free-brands-svg-icons';
 
 
@@ -12,26 +12,26 @@ import '../styles/Footer.css';
 export default function Footer() {
   return (
     <div>
-      
+
       <footer>
         <div className='footer-box'>
 
           <div className="footer-item">
             <h3>About Us</h3>
-              <p className='text-justify'>We are your Trusted Partner for Building Estimation and Modelling Services.
+            <p className='text-justify'>We are your Trusted Partner for Building Estimation and Modelling Services.
               At Surya Group, we specialize in providing comprehensive estimation and modelling services tailored to meet the needs of contractors, architects, engineers, property owners, builders, and service providers across the United States & other North American States
-              </p>
-              <p>This website has been thoughtfully developed and maintained by <a className='rmv-decoration' style={{cursor: 'alias'}} target='_blank' rel='noreferrer' href="https://surajmehra.netlify.app/">Mr. Suraj Singh</a> as the Backend Developer, and Mr. Vivek Kumar Bhatt as the Frontend Developer.
-               </p>
-              <div className='dark-icon'>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faYoutube} beatFade size='2x'/></a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faFacebook} beatFade size='2x'/></a>
-                <a href='https://www.instagram.com/suryagroup.tech/' target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faInstagram} beatFade size='2x'/></a>
+            </p>
+            <p>This website has been thoughtfully developed and maintained by <a className='rmv-decoration' style={{ cursor: 'alias' }} target='_blank' rel='noreferrer' href="https://surajmehra.netlify.app/">Mr. Suraj Singh</a> as the Backend Developer, and Mr. Vivek Kumar Bhatt as the Frontend Developer.
+            </p>
+            <div className='dark-icon'>
+              {/* <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faYoutube} beatFade size='2x'/></a> */}
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faFacebook} beatFade size='2x' /></a>
+              {/* <a href='https://www.instagram.com/suryagroup.tech/' target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faInstagram} beatFade size='2x'/></a> */}
+              <a href="https://www.linkedin.com/company/suryagroupestimation" aria-label="Visit our LinkedIn profile"><FontAwesomeIcon  icon={faLinkedin} beatFade size='2x' />  </a>
 
-                
-                
-                
-              </div>
+
+
+            </div>
           </div>
 
           <div className="footer-item">
@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-item">
-          <h3>Quick Link</h3>
+            <h3>Quick Link</h3>
             <div className='footer-inner-item'>
               <Link className='link-btn' to="/about">About Us</Link>
               <Link className='link-btn' to="#!">Few Examples</Link>
